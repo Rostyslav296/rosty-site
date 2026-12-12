@@ -1,0 +1,593 @@
+"""Build the Rosty site: every page is written from here into the repo root, which GitHub Pages serves (main, /).
+
+Standard library only, Python 3.9 compatible (no backslashes inside f-string expressions). Pictures come from
+tools/export_art.py (the Rosty Journal's drawings). Prices are the CEO's (2026-12-12). Nothing personal goes on
+this site: no names, emails, phone numbers or addresses until he gives the business ones.
+
+    python3 tools/build.py
+"""
+import html
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://rostyslav296.github.io/rosty-site/"   # until Rosty has its own domain
+UPDATED = "December 12, 2026"
+YEAR = "2026"
+
+NAV = [("live-qr.html", "Smart QR"), ("assistants.html", "Assistants"), ("automation.html", "Automation"),
+       ("plans.html", "Plans"), ("demos.html", "Demos"), ("about.html", "About")]
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def icon(name, alt=""):
+    return f'<img class="ico" src="assets/art/icon-{name}.svg" alt="{e(alt)}" width="56" height="56">'
+
+
+def art(name, alt, w, h):
+    return f'<img src="assets/art/{name}.svg" alt="{e(alt)}" width="{w}" height="{h}">'
+
+
+def ticks(items):
+    return '<ul class="ticks">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
+
+
+def card(ic, title, text, link=None, row=False):
+    more = f'<a class="more" href="{link[0]}">{link[1]} →</a>' if link else ""
+    if row:
+        return f'<div class="card row">{icon(ic)}<div><h3>{title}</h3><p>{text}</p>{more}</div></div>'
+    return f'<div class="card">{icon(ic)}<h3>{title}</h3><p>{text}</p>{more}</div>'
+
+
+def faq(items):
+    return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+
+def layout(name, title, desc, body):
+    links = []
+    for href, label in NAV:
+        cur = ' aria-current="page"' if href == name else ""
+        links.append(f'<a href="{href}"{cur}>{label}</a>')
+    nav = "".join(links)
+    full = "Rosty · " + title if name != "index.html" else "Rosty · AI that works for local business"
+    canon = SITE + ("" if name == "index.html" else name)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140B24">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/rosty-mark.png" alt="" width="38" height="38"><span>Rosty<b>.</b></span></a>
+<nav class="nav" aria-label="Main">{nav}<a class="btn violet small" href="contact.html">Talk to a rep</a></nav>
+<details class="menu"><summary aria-label="Menu">☰</summary><nav aria-label="Main">{nav}<a href="contact.html">Talk to a rep</a></nav></details>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html"><img src="assets/rosty-mark.png" alt="" width="38" height="38"><span>Rosty<b>.</b></span></a>
+<p>AI that works for local business, set up by someone nearby.</p><p>Live QR is our sister company.</p></div>
+<div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div>
+<div class="fine">© {YEAR} Rosty. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
+"""
+
+
+# ── shared pieces ──────────────────────────────────────────────────────────────────────────
+
+PROBLEMS = [("Customers ask the same questions all day.", "Hours, menu, prices, “do you have…?”, while you’re with someone else."),
+            ("Happy customers leave without a review.", "Asking feels awkward, so most never do, and the stars never come."),
+            ("Follow-ups slip through the cracks.", "Quotes, callbacks, reorders: there’s no time to chase them all."),
+            ("Nights go to paperwork.", "Schedules, emails, numbers and lists, after the doors close.")]
+
+INDUSTRIES = [("cup", "Restaurants &amp; cafés", ["Menu assistant on every table code", "“86 the brisket”: the menu code updates by voice",
+                                                  "Specials email to your regulars", "Review link on every receipt"]),
+              ("scissors", "Salons &amp; barbers", ["Booking code at the chair and the window", "Day-before reminders",
+                                                    "Rebook nudges after five weeks", "New-client welcome email"]),
+              ("wrench", "Auto &amp; tire shops", ["Quote follow-ups after two days", "Tire-season reminders to past customers",
+                                                   "Service prices on a counter code", "Review request after pickup"]),
+              ("bag", "Retail &amp; boutiques", ["New-arrivals email", "“Do you have it in a medium?” answered",
+                                                 "Birthday notes for your best customers", "Weekly sales numbers"]),
+              ("spray", "Cleaning &amp; home services", ["Quotes gathered from a simple form", "Visit reminders the day before",
+                                                         "Review request after every job", "Your schedule kept in step"]),
+              ("dumbbell", "Gyms &amp; studios", ["Class schedule on a code at the door", "Trial-member follow-ups",
+                                                  "Renewal reminders", "Questions answered after hours"])]
+
+ROSTY_PLANS = [
+    ("Assistant", "49", "An assistant that answers for you, and smart codes.", "band-a", False,
+     ["A named AI assistant on your site and codes", "Live QR AI Pro included", "Agenda, calendar, email, notes and files",
+      "Rosty on your Mac, iPhone and PC", "AI included: no accounts or keys", "Demos and how-tos"]),
+    ("Automation", "99", "Your assistant, plus work that does itself.", "band-b", True,
+     ["Everything in Assistant", "Routines and loops that run themselves", "Bots: Administrator, Sales Agent, Digital Marketer, Form Filler",
+      "Morning brief on your phone", "Sales Agent, Sales Map and lead lists", "Email campaigns you approve", "Money and Sheets"]),
+    ("Custom", "299", "Workflows built for your business.", "band-c", False,
+     ["Everything in Automation", "Custom workflows built by your rep", "Custom bots for your business", "More AI for heavy routines",
+      "Remote help on your Mac or PC", "Monthly in-person check-in"]),
+]
+
+QR_PLANS = [
+    ("Codes", "99", " once", "No app, no subscription", "Printed codes in your colors, done for you.", "band-q1", False,
+     ["Up to 3 custom codes", "Art codes in your colors", "Printed on 10 pieces: stickers, tents, magnets or stands",
+      "Set up in person", "Fixed codes: changing one means a reprint", "Extra code design $19"]),
+    ("Live", "9.99", "/mo", "+ $99 setup", "Codes you can change anytime, and see every scan.", "band-q2", True,
+     ["Change where codes go anytime, no reprints", "Scans counted by code, day and hour", "Your logo, colors and art codes",
+      "Change them in the Live QR app, or text your rep", "Your kit printed and placed in person", "Month to month"]),
+    ("AI Pro", "24.99", "/mo", "+ $99 setup", "Live codes with AI that answers for you.", "band-q3", False,
+     ["Everything in Live", "Talk-to-your-menu assistant on your codes", "1-tap review writer for every customer",
+      "Voice updates: say it, and the code changes", "Early access to new AI tools"]),
+]
+
+FAQ_MAIN = [("Do I need to be good with computers?", "No. Your rep sets it up with you, and you talk to Rosty in plain words."),
+            ("Which devices does it run on?", "Mac, iPhone and Windows PCs. Your records stay in step between them."),
+            ("Does the AI cost extra?", "No. AI is included in every plan: there are no accounts or keys to set up."),
+            ("Does it answer my phone?", "Not today. Rosty answers by chat on your website and your codes."),
+            ("Is there a contract?", "No. You subscribe in the app, month to month, and can cancel anytime."),
+            ("Is my information private?", "Your records live on your own devices, and the assistant only knows what you give it. "
+                                           "See our <a href=\"privacy.html\">privacy policy</a>.")]
+
+
+def rosty_plans():
+    out = []
+    for name, price, who, band, best, feats in ROSTY_PLANS:
+        rib = '<div class="ribbon">MOST POPULAR</div>' if best else ""
+        cls = "plan best" if best else "plan"
+        out.append(f'<div class="{cls}">{rib}<div class="top-band {band}"><div class="tier">ROSTY</div><div class="name">{name}</div>'
+                   f'<div class="who">{who}</div></div><div class="body"><div class="price">${price}<small>/mo</small></div>'
+                   f'<div class="sub">Subscribe in the app</div>{ticks(feats)}</div></div>')
+    return '<div class="plans">' + "".join(out) + "</div>"
+
+
+def qr_plans():
+    out = []
+    for name, price, unit, setup, who, band, best, feats in QR_PLANS:
+        rib = '<div class="ribbon">MOST POPULAR</div>' if best else ""
+        cls = "plan qr best" if best else "plan qr"
+        small = "" if unit == " once" else f"<small>{unit}</small>"
+        lead = "one time" if unit == " once" else ""
+        out.append(f'<div class="{cls}">{rib}<div class="top-band {band}"><div class="tier">LIVE QR</div><div class="name">{name}</div>'
+                   f'<div class="who">{who}</div></div><div class="body"><div class="fine">{lead}</div><div class="price">${price}{small}</div>'
+                   f'<div class="sub">{setup}</div>{ticks(feats)}</div></div>')
+    return '<div class="plans">' + "".join(out) + "</div>"
+
+
+def ladder():
+    steps = [("s1", "band-q1", "Live QR Codes", "$99", "one time", "3 custom codes in your colors, printed on 10 pieces. Fixed codes, no app.", ""),
+             ("s2", "band-q2", "Live QR Live", "$9.99", "/mo + $99 setup", "Change where codes go anytime, and count every scan.", ""),
+             ("s3", "band-q3", "Live QR AI Pro", "$24.99", "/mo + $99 setup", "Talk-to-your-menu, the review writer, voice updates.", ""),
+             ("s4", "band-a", "Rosty", "$49", "/mo and up", "AI Pro included, plus your assistant and automation.", " rosty")]
+    return '<div class="ladder">' + "".join(
+        f'<div class="step {s}{extra}"><div class="sh {b}">{n}</div><div class="sb"><div class="p">{p}</div><div class="u">{u}</div><p>{d}</p></div></div>'
+        for s, b, n, p, u, d, extra in steps) + "</div>"
+
+
+def ready_band():
+    return ('<div class="callout"><h2>Ready in one visit</h2><div class="steps">'
+            '<div><b>1</b><strong>Meet your rep</strong><span>We look at your business together and pick what helps first.</span></div>'
+            '<div><b>2</b><strong>Pick your plan</strong><span>Assistant, Automation or Custom, in the Rosty app.</span></div>'
+            '<div><b>3</b><strong>We set you up</strong><span>Your assistant, codes and first routines, in person.</span></div>'
+            '</div><a class="btn primary" href="contact.html">Talk to a rep</a></div>')
+
+
+EARLY = '<p class="fine center">Some AI features roll out in early access; features may change as they do.</p>'
+
+
+# ── pages ──────────────────────────────────────────────────────────────────────────────────
+
+def home():
+    probs = '<ul class="crosses">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in PROBLEMS) + "</ul>"
+    inds = "".join(f'<div class="card">{icon(ic)}<h3>{n}</h3>{ticks(items)}</div>' for ic, n, items in INDUSTRIES)
+    body = f"""
+<section class="hero"><div class="wrap">
+<div><span class="kicker">Local AI for local business</span>
+<h1>Your business, <span class="glow">on autopilot.</span></h1>
+<p class="lead">Rosty is one app for your Mac, iPhone and Windows PC with AI built in. It answers your customers, runs the jobs you never get to, and makes your QR codes smart, set up in person by someone nearby.</p>
+<div class="actions"><a class="btn primary" href="plans.html">See plans</a><a class="btn ghost" href="#how">How it works</a></div>
+<p class="note">The app is free to download. Plans from $49 a month.</p></div>
+<div class="art">{art("hero", "A café counter at night: Rosty on a laptop, a customer chatting with the assistant on a phone, and a Live QR stand.", 816, 640)}</div>
+</div></section>
+
+<section class="block"><div class="wrap split">
+<div><h2>Running a business is three jobs</h2>{probs}<p style="font-weight:800;color:var(--violet);font-size:19px">Rosty takes all four off your plate.</p></div>
+<div>{art("missed", "A phone listing things that slipped: a missed question, an overdue quote, customers waiting, a late reorder, no reviews.", 320, 420)}</div>
+</div></section>
+
+<section class="block tint" id="how"><div class="wrap">
+<div class="head"><h2>One app for your whole business</h2><p>Rosty answers your customers, keeps your calendar and lists, follows up on leads, and runs the jobs you never get to, every day.</p></div>
+<div class="wide">{art("meet", "Rosty on a laptop showing the day, and a phone where the owner asks Rosty to switch a QR code to the brunch menu.", 712, 330)}</div>
+<div class="grid g3" style="margin-top:28px">
+<div class="card"><div class="num">1</div><h3>Talk to it like a person</h3><p>“Remind me to order napkins Friday.” “Email last month’s customers about brunch.” Typed or said out loud.</p></div>
+<div class="card"><div class="num">2</div><h3>It works while you work</h3><p>Bots run your routines in the background (briefs, follow-ups, lists) and report back.</p></div>
+<div class="card"><div class="num">3</div><h3>You stay in charge</h3><p>It asks you before it sends an email campaign, submits a form or does anything you’d want to see first.</p></div>
+</div></div></section>
+
+<section class="block"><div class="wrap">
+<div class="head center"><h2>Three ways Rosty helps</h2></div>
+<div class="grid g3">
+{card("qr", "Smart Live QR codes", "Customers scan and ask your menu anything. You change what a code does by just saying so.", ("live-qr.html", "Smart codes"))}
+{card("chat", "A named assistant", "Rosa at Corner Cafe, Max at Main Street Tire: it answers on your site and every code, any hour.", ("assistants.html", "Assistants"))}
+{card("loops", "Work that does itself", "Routines and loops run your briefs, follow-ups, reminders and numbers every day.", ("automation.html", "Automation"))}
+</div></div></section>
+
+<section class="block lav"><div class="wrap">
+<div class="head"><h2>Built for your business</h2><p>A few of the workflows owners ask for first. Your rep builds yours with you.</p></div>
+<div class="grid g3">{inds}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="head center"><h2>Start with codes. Grow into Rosty.</h2><p>Live QR is our sister company: smart QR codes for local business. Every Rosty plan includes Live QR AI Pro.</p></div>
+{ladder()}
+<p class="center" style="margin-top:28px"><a class="btn violet" href="plans.html">Compare plans</a></p>
+</div></section>
+
+<section class="block tint"><div class="wrap split top">
+<div><h2>Questions owners ask</h2><p style="color:var(--grey)">More answers on the <a href="support.html">support page</a>.</p></div>
+<div>{faq(FAQ_MAIN)}</div>
+</div></section>
+
+<section class="block"><div class="wrap">{ready_band()}</div></section>
+"""
+    return layout("index.html", "Home", "Rosty is AI that works for local business: a named assistant for your customers, routines that run "
+                  "themselves, and smart Live QR codes, set up in person by someone nearby.", body)
+
+
+def live_qr():
+    jobs = [("star", "Google reviews", "Happy customers land right on your review page."), ("cup", "Menu", "Your menu on every phone; update prices without reprinting."),
+            ("check", "Guest Wi-Fi", "Customers join in one scan, no password to spell out."), ("leads", "Social pages", "Turn walk-ins into followers you can reach again."),
+            ("calendar", "Bookings", "Straight to your booking page, open around the clock."), ("bag", "Order online", "Takeout and pickup orders from the table or the window."),
+            ("forms", "Specials &amp; coupons", "This week’s deal today, next week’s tomorrow, same code."), ("email", "Contact card", "Save your business to their phone’s contacts in one tap.")]
+    jl = "".join(card(ic, t, d, row=True) for ic, t, d in jobs)
+    body = f"""
+<section class="hero light"><div class="wrap">
+<div><span class="kicker">Live QR AI Pro · in every Rosty plan</span><h1>Smart codes with a brain</h1>
+<p class="lead">Your Live QR codes connect to Rosty. Customers scan and ask your menu anything; you change what a code does by just saying so. Printed once, live forever.</p>
+<div class="actions"><a class="btn primary" href="#plans">Live QR plans</a><a class="btn line" href="plans.html">Rosty plans</a></div></div>
+<div class="art">{art("ask-menu", "A customer asks the Corner Cafe menu what is gluten free and gets an answer.", 300, 420)}</div>
+</div></section>
+
+<section class="block"><div class="wrap split wide-art">
+<div class="wide">{art("art-code", "An art QR code in violet and ember dots with the Rosty mark in the middle.", 300, 250)}</div>
+<div><h2>Every code can talk</h2>
+<div class="grid" style="gap:14px">
+{card("chat", "Talk to your menu", "Customers ask “what’s gluten free?” or “can you cater?” and get answers from your own info.", row=True)}
+{card("star", "1-tap review writer", "Helps a customer put their visit into words in one tap. Every customer gets your review link.", row=True)}
+{card("mic", "Voice updates", "Say “switch the door code to brunch until Sunday 3 PM” and it’s done.", row=True)}
+{card("qr", "Art codes", "Codes in your brand colors and patterns, checked to scan before they print.", row=True)}
+</div></div></div></section>
+
+<section class="block lav"><div class="wrap">
+<div class="head"><h2>One code, every job</h2><p>Each Live QR code can open any of these, and you can switch it from one to another whenever your business needs.</p></div>
+<div class="grid g2">{jl}</div></div></section>
+
+<section class="block" id="plans"><div class="wrap">
+<div class="head center"><h2>Live QR plans</h2><p>Want just the codes? Live QR is our sister company, and it works on its own.</p></div>
+{qr_plans()}
+<div class="grid g2" style="margin-top:28px">
+<div class="card"><h3>Setup: $99, one time</h3><p>Design in your colors, printing, the kit and setup in person. Live plans are month to month, no long contract.</p></div>
+<div class="card"><h3>More pieces, anytime</h3><p>Sticker $2 · table tent $5 · magnet $6 · acrylic stand $15 · extra code design $19.</p></div>
+</div>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h3>Manage codes yourself</h3><p>Change any code in the Live QR app or in Rosty, in seconds.</p></div>
+<div class="card"><h3>Or text your rep</h3><p>No app needed: tell us what to change and we push it to your codes.</p></div>
+</div>
+<div style="margin-top:28px">{EARLY}</div>
+</div></section>
+"""
+    return layout("live-qr.html", "Smart Live QR codes", "Live QR codes connected to Rosty: customers scan and ask your menu, a 1-tap review writer, "
+                  "voice updates and art codes. Codes from $99 once or $9.99 a month.", body)
+
+
+def assistants():
+    body = f"""
+<section class="hero light"><div class="wrap">
+<div><span class="kicker">Named assistants</span><h1>Your assistant has a name</h1>
+<p class="lead">Rosa at Corner Cafe. Max at Main Street Tire. Give it a name and it answers for you on your website and every Live QR code, any hour, in your voice.</p>
+<div class="actions"><a class="btn primary" href="plans.html">See plans</a><a class="btn line" href="contact.html">Talk to a rep</a></div>
+<p class="note">Your customers get answers. You get your time back.</p></div>
+<div class="art">{art("assistant", "A café website with its assistant Rosa answering a catering question in a chat window.", 470, 420)}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="grid g2">
+{card("chat", "Answers from your info", "Your menu, hours, prices and policies. You approve what it knows.", row=True)}
+{card("hand", "Hands off to you", "When a customer needs a person, the message comes to you in Rosty.", row=True)}
+{card("brain", "Learns your answers", "Correct it once and it remembers, so the next customer gets it right.", row=True)}
+{card("sales", "See what customers ask", "A weekly look at the questions it answered and what people want most.", row=True)}
+</div></div></section>
+
+<section class="block lav"><div class="wrap split">
+<div><h2>Set up with you, in plain words</h2><p style="color:var(--grey)">Your rep sits down with you, gathers what customers usually ask, and gives your assistant its name and voice. You see every answer it knows, and you can change any of them.</p></div>
+<div class="card"><h3>What it is, and isn’t</h3>{ticks(["It answers by chat on your website and your Live QR codes.", "It answers from what you gave it, and says so when it doesn’t know.",
+      "It hands customers to you when they need a person.", "It doesn’t answer phone calls."])}</div>
+</div></section>
+
+<section class="block"><div class="wrap">{EARLY}{ready_band()}</div></section>
+"""
+    return layout("assistants.html", "Named assistants", "A named AI assistant for your business that answers customers on your website and every "
+                  "Live QR code, from your own information, and hands off to you when they need a person.", body)
+
+
+def automation():
+    pills = ["Daily brief", "Lead follow-ups", "Review requests", "Reorder alerts", "Booking reminders", "Weekly numbers", "Email campaigns", "Form filling"]
+    bots = [("bots", "Administrator", "Runs your day and checks every routine."), ("leads", "Sales Agent", "Finds leads and keeps your pipeline moving."),
+            ("email", "Digital Marketer", "Writes your email campaigns for your OK."), ("forms", "Form Filler", "Fills in forms from your business info.")]
+    body = f"""
+<section class="hero light"><div class="wrap">
+<div><span class="kicker">Routines &amp; loops</span><h1>Work that does itself</h1>
+<p class="lead">A routine is a job Rosty does on a schedule. A loop strings routines together and repeats them. Bots do the work; you get the result.</p>
+<div class="actions"><a class="btn primary" href="plans.html">See plans</a><a class="btn line" href="contact.html">Talk to a rep</a></div></div>
+<div class="art">{art("day", "A day with Rosty: a morning brief at 7, quote follow-ups at 10, a reorder check at 1, review requests at 4 and the day's numbers at 8.", 410, 590)}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="head center"><h2>How a routine starts</h2></div>
+<div class="grid g3">
+<div class="card"><div class="num">1</div><h3>Tell it</h3><p>Say what you want done, in plain words.</p></div>
+<div class="card"><div class="num">2</div><h3>We build it</h3><p>Your rep turns it into a routine: when it runs, what it does and who to tell.</p></div>
+<div class="card"><div class="num">3</div><h3>It runs</h3><p>Every day, in the background, and it reports back.</p></div>
+</div>
+<div class="pills" style="margin-top:30px;justify-content:center">{"".join(f'<span class="pill">{p}</span>' for p in pills)}</div>
+<p class="fine center" style="margin-top:18px">Anything that sends an email campaign or submits a form asks you first.</p>
+</div></section>
+
+<section class="block lav"><div class="wrap">
+<div class="head"><h2>Bots that work for you</h2><p>Each bot has one job and the tools for it. They report to you, and the Administrator checks their work.</p></div>
+<div class="grid g4">{"".join(f'<div class="card">{icon(ic)}<h3>{n}</h3><p>{d}</p></div>' for ic, n, d in bots)}</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="head"><h2>Everything in one app</h2><p>Chat, Agenda, Calendar, Email, Notes, Files, Sheets, Money, Sales Agent, Sales Map, Leads, Live QR, Form Filler, Bots, Loops, Remote Mac, Browser and Demos, on your Mac, iPhone and Windows PC.</p></div>
+<div class="wide">{art("apps", "The Rosty apps: Chat, Agenda, Calendar, Email, Notes, Files, Sheets, Money, Sales Agent, Sales Map, Leads, Live QR, Form Filler, Bots, Loops, Remote Mac, Browser and Demos.", 712, 400)}</div>
+<div class="grid g2" style="margin-top:20px">
+{card("remote", "Run it from your phone", "Pair your iPhone with your Mac, then check on Rosty from anywhere.", row=True)}
+{card("shield", "Private by design", "Your records live on your own devices. Rosty only knows what you give it.", row=True)}
+</div></div></section>
+
+<section class="block tint"><div class="wrap">{ready_band()}</div></section>
+"""
+    return layout("automation.html", "Automation", "Routines and loops that run your business's daily jobs: briefs, follow-ups, review requests, "
+                  "reminders and numbers, done by bots that report to you.", body)
+
+
+def plans():
+    body = f"""
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">Plans</span><h1>Choose your plan</h1>
+<p class="lead">The Rosty app is free to download. Subscribe in the app to unlock it, month to month. Every plan includes Live QR AI Pro.</p></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+{rosty_plans()}
+<div class="grid g2" style="margin-top:30px">
+<div class="card"><h3>Free to download</h3><p>Get Rosty free on your Mac, iPhone or PC, then subscribe in the app to unlock it. Month to month; cancel anytime in your store account. Store downloads are coming soon: today your rep sets you up in person.</p></div>
+<div class="card"><h3>Your printed codes: $99 one time</h3><p>The QR setup: design in your colors, printing, the kit and setup in person. Extra pieces anytime.</p></div>
+</div>
+<div class="qrband" style="margin-top:22px"><img src="assets/art/icon-qr.svg" alt="" width="56" height="56"><div><h3 style="margin:0">Just want smart QR codes?</h3>
+<p>Live QR codes start at $99 one time, or $9.99 a month for codes you can change anytime. <a href="live-qr.html#plans" style="color:#fff;font-weight:800">See Live QR plans →</a></p></div></div>
+</div></section>
+
+<section class="block lav"><div class="wrap">
+<div class="head center"><h2>Why Rosty</h2></div>
+<div style="overflow-x:auto"><table class="table">
+<tr><th></th><th class="us">Rosty</th><th>Do-it-yourself AI tools</th><th>AI agency</th><th>Doing it all yourself</th></tr>
+{"".join(f'<tr><td>{r}</td>' + "".join(('<td class="us y">✓</td>' if i == 0 else ('<td class="y">✓</td>' if v == "y" else ('<td class="n">✕</td>' if v == "n" else f'<td class="s">{v}</td>'))) for i, v in enumerate(vals)) + "</tr>"
+         for r, vals in [("Set up in person by a local rep", ["y", "n", "Some", "n"]), ("Assistant, automation &amp; smart QR in one", ["y", "n", "Some", "n"]),
+                         ("Answers customers from your own info", ["y", "y", "y", "n"]), ("Routines that run every day", ["y", "Some", "y", "n"]),
+                         ("On your Mac, iPhone &amp; PC", ["y", "Some", "Some", "—"]), ("No tech skills needed", ["y", "n", "y", "y"]),
+                         ("A person to text for changes", ["y", "n", "Some", "n"]), ("Starts under $50 a month", ["y", "Some", "n", "Your time"])])}
+</table></div>
+<p class="center" style="color:var(--grey);margin-top:22px;max-width:760px;margin-left:auto;margin-right:auto">A done-for-you AI assistant from an agency typically runs $300 to $900 a month, plus $1,000 or more to set up. Rosty is free to download and starts at $49 a month, set up by someone local.</p>
+</div></section>
+
+<section class="block"><div class="wrap split top">
+<div><h2>Billing questions</h2></div>
+<div>{faq([("How do I pay?", "Rosty plans are subscriptions inside the app, billed by the App Store or the Microsoft Store. The one-time QR setup is paid to us directly."),
+           ("How do I cancel?", "In your App Store or Microsoft account’s subscriptions, anytime. Your plan runs to the end of the period you paid for."),
+           ("Does AI cost extra?", "No. AI is included in every plan, sized to it. There are no accounts or keys to set up."),
+           ("Can I start with Live QR and move up?", "Yes. Start with codes, and step up to Rosty whenever you’re ready: every Rosty plan includes Live QR AI Pro."),
+           ("Is there a contract?", "No. Every plan is month to month.")])}</div>
+</div></section>
+"""
+    return layout("plans.html", "Plans", "Rosty plans: Assistant $49, Automation $99 and Custom $299 a month, each with Live QR AI Pro. "
+                  "Free to download; subscribe in the app. Live QR codes from $99 once.", body)
+
+
+def demos():
+    planned = [("loops", "Set up a routine"), ("loops", "Build a loop"), ("bots", "Make a bot"), ("qr", "Create and change a Live QR code"),
+               ("leads", "Plan a sales trip"), ("leads", "Work a lead list"), ("email", "Send an email campaign"), ("forms", "Fill in a form"),
+               ("remote", "Pair your iPhone"), ("shield", "Lock Rosty with a passcode")]
+    cards = "".join(f'<div class="card row">{icon(ic)}<div><h3>{t}</h3><p>Video and written how-to, coming soon.</p></div></div>' for ic, t in planned)
+    body = f"""
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">Demos</span><h1>See Rosty at work</h1>
+<p class="lead">Short videos and written how-tos for the things owners do every day. They also live in the Demos app inside Rosty.</p></div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="head"><h2>Coming soon</h2><p>We’re recording these now. Want to see Rosty sooner? Your rep will show you a live demo at your counter.</p></div>
+<div class="grid g2">{cards}</div>
+<p class="center" style="margin-top:30px"><a class="btn violet" href="contact.html">Ask for a live demo</a></p>
+</div></section>
+"""
+    return layout("demos.html", "Demos", "Videos and how-tos for Rosty: routines, loops, bots, Live QR codes, sales trips, lead lists, "
+                  "email campaigns, forms and pairing your phone.", body)
+
+
+def about():
+    body = f"""
+<section class="hero"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center" style="max-width:820px;margin:0 auto"><span class="kicker">About Rosty</span>
+<h1>Big-company tools, <span class="glow">for the business down the street.</span></h1>
+<p class="lead">Our mission is to give every local business an assistant that never sleeps, work that does itself, and a real person nearby who sets it all up and keeps it working.</p></div>
+</div></section>
+<section class="block"><div class="wrap split">
+<div><h2>Who we are</h2><p style="color:var(--grey)">Rosty is a local AI company. We set up an AI assistant, daily routines and smart QR codes for local businesses, in person, and we stay their tech support afterwards. Owners don’t need to learn anything technical: they talk to Rosty, and we handle the rest.</p>
+<p style="color:var(--grey)">Live QR, our sister company, makes the smart QR codes that come with every Rosty plan.</p></div>
+<div class="grid" style="gap:14px">
+{card("hand", "Set up in person", "Your rep comes to you, sets everything up with you, and comes back when you need it.", row=True)}
+{card("chat", "A person to text", "Want a change? Tell your rep. No tickets, no phone trees.", row=True)}
+{card("shield", "Private by design", "Your records live on your devices. We keep only what we need to run the service.", row=True)}
+</div></div></section>
+<section class="block lav"><div class="wrap center"><h2>Locally owned in East Tennessee</h2><p style="color:var(--grey)">We’re starting close to home, one counter at a time.</p>
+<p><a class="btn violet" href="contact.html">Talk to a rep</a></p></div></section>
+"""
+    return layout("about.html", "About", "Rosty is a local AI company: an AI assistant, daily routines and smart QR codes for local businesses, "
+                  "set up in person. Locally owned in East Tennessee.", body)
+
+
+def contact():
+    body = f"""
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">Contact</span><h1>Talk to a rep</h1>
+<p class="lead">Rosty is set up in person. The fastest way to reach us is your local Rosty rep, who can visit your business, show you a live demo and answer your questions.</p></div>
+</div></section>
+<section class="block"><div class="wrap grid g2">
+<div class="card"><h3>New to Rosty?</h3><p>Ask your Rosty rep for a visit, or for a printed Rosty Journal with our plans. Our email and phone are coming with our new web address.</p></div>
+<div class="card"><h3>Already a customer?</h3><p>Text your rep, or see the <a href="support.html">support page</a> for subscriptions, codes and your data.</p></div>
+</div></section>
+"""
+    return layout("contact.html", "Contact", "Talk to a Rosty rep: a visit to your business, a live demo and answers to your questions.", body)
+
+
+def support():
+    body = f"""
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">Support</span><h1>We’re your tech support</h1>
+<p class="lead">You shouldn’t have to figure out technology to run your business. Here’s how to get help.</p></div>
+</div></section>
+<section class="block"><div class="wrap grid g2">
+<div class="card"><h3>Get help</h3>{ticks(["Text or call your Rosty rep: they set you up and they keep it working.", "Open the Demos app in Rosty for videos and how-tos.",
+     "Ask Rosty itself: “how do I set a reminder?” gets you the steps."])}</div>
+<div class="card"><h3>Manage your subscription</h3>{ticks(["iPhone or iPad: Settings › your name › Subscriptions.", "Mac: App Store › your name › Account Settings › Subscriptions.",
+     "Windows: your Microsoft account › Services &amp; subscriptions."])}</div>
+<div class="card"><h3>Change a Live QR code</h3><p>Change it yourself in the Live QR app or in Rosty, or text your rep and we push the change to your code. Fixed codes (the one-time plan) need a reprint to change.</p></div>
+<div class="card"><h3>Your data</h3><p>Your records live on your own devices. To remove them, delete Rosty’s data on each device. To have your Live QR codes or assistant taken down, ask your rep. See our <a href="privacy.html">privacy policy</a>.</p></div>
+</div></section>
+<section class="block tint"><div class="wrap split top"><div><h2>Common questions</h2></div><div>{faq(FAQ_MAIN)}</div></div></section>
+"""
+    return layout("support.html", "Support", "Rosty support: getting help, managing your subscription, changing a Live QR code and your data.", body)
+
+
+def privacy():
+    body = f"""
+<section class="block"><div class="wrap prose">
+<h1>Privacy policy</h1><p class="stamp">Last updated {UPDATED}</p>
+<p>This policy explains what Rosty (“we”, “us”) collects when you use the Rosty apps for Mac, iPhone and Windows, the Live QR codes that come with Rosty plans, and this website, and what we do with it. In short: your business records stay on your devices, we use what we receive only to run the service, and we never sell it.</p>
+
+<h2>Your records stay on your devices</h2>
+<p>What you keep in Rosty (your agenda, notes, files, sheets, money records, leads, sales and settings) is stored on your own devices. When you pair your devices, Rosty keeps them in step with each other; that connection is encrypted from one device to the other, and when it passes through our relay, the relay carries it without being able to read it.</p>
+
+<h2>AI requests</h2>
+<p>When you or your assistant use AI, the text needed to answer that request is sent through our service to the AI model providers we work with, and the answer comes back to you. We pass these requests through without keeping their content, we don’t use them for advertising, and we choose providers whose terms let us keep your business information out of their model training wherever we can.</p>
+
+<h2>Your assistant’s conversations</h2>
+<p>When customers chat with your named assistant on your website or your codes, their messages are used to answer them. Conversations that need you are passed to you in Rosty. We keep counts (how many questions, which topics) for your reports, not your customers’ personal details.</p>
+
+<h2>Live QR codes</h2>
+<p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>
+
+<h2>Payments</h2>
+<p>Rosty subscriptions are bought and managed through the App Store or the Microsoft Store, which handle your payment details; we never see your card. If you pay us directly for a QR setup, the payment is handled by our payment provider, not stored by us.</p>
+
+<h2>Bank connections</h2>
+<p>If you connect a bank in Rosty’s Money app, the connection runs through the provider you connect with, and its access keys are kept in your device’s secure keychain. We never see your bank password.</p>
+
+<h2>This website</h2>
+<p>This site uses no cookies, no analytics and no advertising trackers. It’s hosted on GitHub Pages, whose servers handle requests for the pages.</p>
+
+<h2>Sharing</h2>
+<p>We don’t sell your information. We share it only with the services that run Rosty (AI model providers, hosting, the stores and payment providers) to do the job you asked for, or when the law requires it.</p>
+
+<h2>Children</h2>
+<p>Rosty is a tool for businesses and isn’t meant for children under 13.</p>
+
+<h2>Your choices</h2>
+<ul><li>Delete Rosty’s data on a device to remove your records from it.</li><li>Cancel your subscription anytime in your store account.</li><li>Ask your rep to take down your Live QR codes or your assistant.</li></ul>
+
+<h2>Changes and contact</h2>
+<p>If we change this policy, we’ll update the date above. Questions about privacy? Ask your Rosty rep; our email is coming with our new web address.</p>
+</div></section>
+"""
+    return layout("privacy.html", "Privacy policy", "How Rosty handles your information: records on your devices, AI requests passed through, "
+                  "Live QR scan counts, and no selling of data.", body)
+
+
+def terms():
+    body = f"""
+<section class="block"><div class="wrap prose">
+<h1>Terms of use</h1><p class="stamp">Last updated {UPDATED}</p>
+<p>These terms cover the Rosty apps, the Live QR codes that come with Rosty, and this website. By using them you agree to these terms.</p>
+
+<h2>Subscriptions</h2>
+<p>The Rosty app is free to download; a subscription bought in the app unlocks it. Subscriptions renew automatically each month until you cancel them in your App Store or Microsoft account. Billing, renewals and refunds are handled by the store under its own terms. Prices are shown in the app before you subscribe.</p>
+
+<h2>QR setup and printed pieces</h2>
+<p>The one-time QR setup covers design, printing, the kit and setting it up in person, as agreed with your rep. Fixed codes always open the same thing; changing one means a reprint. Live codes can be changed while your Live QR or Rosty plan is active.</p>
+
+<h2>Using Rosty well</h2>
+<ul><li>Use Rosty only for lawful business purposes.</li><li>Don’t use it to send spam, to mislead people or to pretend to be someone else.</li>
+<li>You’re responsible for the information you give your assistant and for what you publish with Rosty. Review what your assistant knows, and keep it current.</li></ul>
+
+<h2>AI answers</h2>
+<p>AI can make mistakes. Your assistant answers from the information you gave it, but check anything important, and tell your rep when an answer needs fixing.</p>
+
+<h2>Your content</h2>
+<p>What you put into Rosty stays yours. You let us process it only to provide the service to you.</p>
+
+<h2>Availability</h2>
+<p>We work to keep Rosty running, but it may sometimes be unavailable, and features, especially those in early access, may change. We may suspend accounts that break these terms.</p>
+
+<h2>Limits</h2>
+<p>Rosty is provided “as is”. To the extent the law allows, we aren’t liable for indirect or lost-profit damages, and our total liability is limited to what you paid us in the three months before the claim.</p>
+
+<h2>Changes and law</h2>
+<p>We may update these terms and will change the date above when we do. These terms are governed by the laws of the State of Tennessee.</p>
+</div></section>
+"""
+    return layout("terms.html", "Terms of use", "The terms for using Rosty: subscriptions, QR setup, using Rosty well, AI answers and your content.", body)
+
+
+def not_found():
+    body = """<section class="block"><div class="wrap center"><h1>Page not found</h1><p style="color:var(--grey)">That page isn’t here.</p>
+<p><a class="btn violet" href="index.html">Go home</a></p></div></section>"""
+    return layout("404.html", "Not found", "This page isn't here.", body)
+
+
+PAGES = {"index.html": home, "live-qr.html": live_qr, "assistants.html": assistants, "automation.html": automation,
+         "plans.html": plans, "demos.html": demos, "about.html": about, "contact.html": contact, "support.html": support,
+         "privacy.html": privacy, "terms.html": terms, "404.html": not_found}
+
+
+if __name__ == "__main__":
+    for name, fn in PAGES.items():
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+            f.write(fn())
+    urls = "".join(f"<url><loc>{SITE}{'' if n == 'index.html' else n}</loc></url>" for n in PAGES if n != "404.html")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    print("built", len(PAGES), "pages")

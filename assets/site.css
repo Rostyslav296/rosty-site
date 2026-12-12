@@ -174,7 +174,7 @@ section.block.lav { background: var(--lav); }
 
 /* footer */
 .foot { background: var(--night); color: #CFC6E6; padding: 56px 0 28px; margin-top: 0; }
-.foot .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 28px; }
+.foot .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.4fr; gap: 28px; }
 .foot a.brand { display: inline-flex; color: #fff; font-size: 26px; margin: 0 0 10px; }
 .foot h4 { color: #fff; font-size: 15px; letter-spacing: .4px; }
 .foot a { color: #CFC6E6; text-decoration: none; display: block; margin: 6px 0; font-size: 15px; }

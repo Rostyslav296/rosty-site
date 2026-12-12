@@ -2,7 +2,7 @@
 
 Standard library only, Python 3.9 compatible (no backslashes inside f-string expressions). Pictures come from
 tools/export_art.py (the Rosty Journal's drawings). Prices are the CEO's (2026-12-12). Nothing personal goes on
-this site: no names, emails, phone numbers or addresses until he gives the business ones.
+this site but the business contact details he gave on 2026-12-12 (CONTACT below): no names or addresses.
 
     python3 tools/build.py
 """
@@ -10,7 +10,19 @@ import html
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://rostyslav296.github.io/rosty-site/"   # until Rosty has its own domain
+SITE = "https://rostyai.com/"            # Rosty's domain since 2026-12-12 (DNS at Cloudflare, GitHub Pages; CNAME file)
+DOMAIN = "rostyai.com"
+# The business contact details he gave for the site (2026-12-12). The email comes from his environment when he
+# builds (ROSTY_CONTACT_EMAIL): a privacy guard keeps it out of what Claude Code runs. Without it, pages show the phone.
+EMAIL = os.environ.get("ROSTY_CONTACT_EMAIL", "").strip()
+PHONE = "(864) 824-1536"
+TEL = "+18648241536"
+MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
+FOOT_REACH = f'<a href="tel:{TEL}">{PHONE}</a>' + (f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else "")
+CONTACT_TICKS = ([f"Email: {MAIL}"] if EMAIL else []) + [f'Call or text: <a href="tel:{TEL}">{PHONE}</a>',
+                                                         f'Web: <a href="https://rostyai.com/">rostyai.com</a>']
+HELP_LINE = f'Text or call your Rosty rep, or us at <a href="tel:{TEL}">{PHONE}</a>' + (f"; email {MAIL}." if EMAIL else ".")
+ASK_LINE = (f"Email {MAIL}, call or text " if EMAIL else "Call or text ") + f'<a href="tel:{TEL}">{PHONE}</a>'
 UPDATED = "December 12, 2026"
 YEAR = "2026"
 
@@ -89,6 +101,7 @@ def layout(name, title, desc, body):
 <div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a></div>
 <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+<div><h4>Reach us</h4>{FOOT_REACH}</div>
 </div>
 <div class="fine">© {YEAR} Rosty. All rights reserved.</div>
 </div></footer>
@@ -145,7 +158,8 @@ FAQ_MAIN = [("Do I need to be good with computers?", "No. Your rep sets it up wi
             ("Which devices does it run on?", "Mac, iPhone and Windows PCs. Your records stay in step between them."),
             ("Does the AI cost extra?", "No. AI is included in every plan: there are no accounts or keys to set up."),
             ("Does it answer my phone?", "Not today. Rosty answers by chat on your website and your codes."),
-            ("Is there a contract?", "No. You subscribe in the app, month to month, and can cancel anytime."),
+            ("Is there a contract?", "A short, plain-language service agreement covers your setup and plan. There’s no long-term "
+                                     "commitment: plans are month to month, and you can cancel anytime."),
             ("Is my information private?", "Your records live on your own devices, and the assistant only knows what you give it. "
                                            "See our <a href=\"privacy.html\">privacy policy</a>.")]
 
@@ -463,8 +477,10 @@ def contact():
 <div class="center"><span class="kicker">Contact</span><h1>Talk to a rep</h1>
 <p class="lead">Rosty is set up in person. The fastest way to reach us is your local Rosty rep, who can visit your business, show you a live demo and answer your questions.</p></div>
 </div></section>
-<section class="block"><div class="wrap grid g2">
-<div class="card"><h3>New to Rosty?</h3><p>Ask your Rosty rep for a visit, or for a printed Rosty Journal with our plans. Our email and phone are coming with our new web address.</p></div>
+<section class="block"><div class="wrap grid g3">
+<div class="card"><h3>New to Rosty?</h3><p>Call or text us for a visit and a live demo, or ask for a printed Rosty Journal with our plans.</p>
+<p><a class="btn violet" href="tel:{TEL}">Call {PHONE}</a></p></div>
+<div class="card"><h3>Reach us</h3>{ticks(CONTACT_TICKS)}</div>
 <div class="card"><h3>Already a customer?</h3><p>Text your rep, or see the <a href="support.html">support page</a> for subscriptions, codes and your data.</p></div>
 </div></section>
 """
@@ -478,7 +494,7 @@ def support():
 <p class="lead">You shouldn’t have to figure out technology to run your business. Here’s how to get help.</p></div>
 </div></section>
 <section class="block"><div class="wrap grid g2">
-<div class="card"><h3>Get help</h3>{ticks(["Text or call your Rosty rep: they set you up and they keep it working.", "Open the Demos app in Rosty for videos and how-tos.",
+<div class="card"><h3>Get help</h3>{ticks([HELP_LINE, "Open the Demos app in Rosty for videos and how-tos.",
      "Ask Rosty itself: “how do I set a reminder?” gets you the steps."])}</div>
 <div class="card"><h3>Manage your subscription</h3>{ticks(["iPhone or iPad: Settings › your name › Subscriptions.", "Mac: App Store › your name › Account Settings › Subscriptions.",
      "Windows: your Microsoft account › Services &amp; subscriptions."])}</div>
@@ -527,7 +543,7 @@ def privacy():
 <ul><li>Delete Rosty’s data on a device to remove your records from it.</li><li>Cancel your subscription anytime in your store account.</li><li>Ask your rep to take down your Live QR codes or your assistant.</li></ul>
 
 <h2>Changes and contact</h2>
-<p>If we change this policy, we’ll update the date above. Questions about privacy? Ask your Rosty rep; our email is coming with our new web address.</p>
+<p>If we change this policy, we’ll update the date above. Questions about privacy? {ASK_LINE}, or ask your Rosty rep.</p>
 </div></section>
 """
     return layout("privacy.html", "Privacy policy", "How Rosty handles your information: records on your devices, AI requests passed through, "
@@ -563,7 +579,7 @@ def terms():
 <p>Rosty is provided “as is”. To the extent the law allows, we aren’t liable for indirect or lost-profit damages, and our total liability is limited to what you paid us in the three months before the claim.</p>
 
 <h2>Changes and law</h2>
-<p>We may update these terms and will change the date above when we do. These terms are governed by the laws of the State of Tennessee.</p>
+<p>We may update these terms and will change the date above when we do. These terms are governed by the laws of the State of Tennessee. Questions? {ASK_LINE}.</p>
 </div></section>
 """
     return layout("terms.html", "Terms of use", "The terms for using Rosty: subscriptions, QR setup, using Rosty well, AI answers and your content.", body)
@@ -572,7 +588,8 @@ def terms():
 def not_found():
     body = """<section class="block"><div class="wrap center"><h1>Page not found</h1><p style="color:var(--grey)">That page isn’t here.</p>
 <p><a class="btn violet" href="index.html">Go home</a></p></div></section>"""
-    return layout("404.html", "Not found", "This page isn't here.", body)
+    # served for any missing path: a base keeps its relative links working below the root
+    return layout("404.html", "Not found", "This page isn't here.", body).replace("<head>\n", "<head>\n<base href=\"/\">\n", 1)
 
 
 PAGES = {"index.html": home, "live-qr.html": live_qr, "assistants.html": assistants, "automation.html": automation,
@@ -590,4 +607,6 @@ if __name__ == "__main__":
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    with open(os.path.join(ROOT, "CNAME"), "w", encoding="utf-8") as f:     # GitHub Pages' custom domain
+        f.write(DOMAIN + "\n")
     print("built", len(PAGES), "pages")

@@ -631,9 +631,14 @@ def privacy():
 <p>When you or your assistant use AI, the text needed to answer that request is sent through our service to the AI model providers we work with, and the answer comes back to you. We pass these requests through without keeping their content, we don’t use them for advertising, and we choose providers whose terms let us keep your business information out of their model training wherever we can.</p>
 
 <h2>Your assistant’s conversations</h2>
-<p>When customers ask your assistant something, on your website, your codes or ours, by typing or out loud, their words are used to answer them and then they’re gone: we don’t keep the questions, the answers or any recording. Messages and requests that need you are passed to you in Rosty. We count how many answers were given each day, not who asked or what.</p>
+<p>When customers ask your assistant something, on your website, your codes or ours, by typing or out loud, their words are used to answer them and then they’re gone: we don’t keep the questions, the answers or any recording. We count how many answers were given each day, not who asked or what.</p>
 <p>If a customer taps Talk, their phone asks them first. Their microphone is used only while the page shows that it’s listening, it turns itself off after 30 quiet seconds, and what they say is sent as a short sound clip, turned into words and thrown away.</p>
 <p>The companies that do this work for us are <b>Groq</b> (understanding speech and writing answers, with its zero data retention setting on) and <b>Cloudflare</b> (our servers, the voice that answers, and AI when Groq is busy). Neither may train its models on it.</p>
+
+<h2>Orders, messages and requests</h2>
+<p>When a customer sends an order, a message, a check-in or a “hold these for me” from a business’s page, what they typed (a name, and a phone number if they give one) is kept on our server so the business’s Front Desk can show it. It’s deleted as soon as the business finishes or declines it, and after 7 days at most. The business’s own devices keep finished requests for 90 days. We don’t read them or use them for anything else.</p>
+<p>Nothing is paid on our pages: the customer pays the business, at the counter or on the business’s own checkout. Our pages never ask for a card number.</p>
+<p>Some shops let Rosty fill in their own order page. Then a browser on our service opens that page and types the order, with the name and phone number the customer gave, while the customer watches. That shop receives the order as if the customer had typed it. The browser is closed afterwards and keeps nothing.</p>
 
 <h2>Live QR codes</h2>
 <p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>

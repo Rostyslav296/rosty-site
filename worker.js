@@ -14,6 +14,7 @@ export default {
     if (status === 404) { r = await env.ASSETS.fetch(new Request(new URL("/404.html", u))); status = 404; }
     const out = new Response(r.body, { status, headers: r.headers });
     for (const [k, v] of Object.entries(HEADERS)) out.headers.set(k, v);
+    if ((out.headers.get("Content-Type") || "").includes("text/html")) out.headers.set("Cache-Control", "public, max-age=0, must-revalidate, no-transform");      // or Cloudflare adds its statistics script
     return out;
   },
 };

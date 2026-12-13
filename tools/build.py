@@ -1,4 +1,5 @@
-"""Build the Rosty site: every page is written from here into the repo root, which GitHub Pages serves (main, /).
+"""Build the Rosty site: every page is written from here into the repo root, which Cloudflare serves (worker.js, deploy.sh;
+GitHub Pages could take over again at any time: the same files, main, /).
 
 Standard library only, Python 3.9 compatible (no backslashes inside f-string expressions). Pictures come from
 tools/export_art.py (the Rosty Journal's drawings). Prices are the CEO's (2026-12-12). Nothing personal goes on
@@ -10,7 +11,7 @@ import html
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://rostyai.com/"            # Rosty's domain since 2026-12-12 (DNS at Cloudflare, GitHub Pages; CNAME file)
+SITE = "https://rostyai.com/"            # Rosty's domain since 2026-12-12 (Cloudflare; CNAME is GitHub Pages', kept for a quick way back)
 DOMAIN = "rostyai.com"
 # The business contact details he gave for the site (2026-12-12). The email comes from his environment when he
 # builds (ROSTY_CONTACT_EMAIL): a privacy guard keeps it out of what Claude Code runs. Without it, pages show the phone.
@@ -23,8 +24,8 @@ CONTACT_TICKS = ([f"Email: {MAIL}"] if EMAIL else []) + [f'Call or text: <a href
                                                          f'Web: <a href="https://rostyai.com/">rostyai.com</a>']
 HELP_LINE = f'Text or call your Rosty rep, or us at <a href="tel:{TEL}">{PHONE}</a>' + (f"; email {MAIL}." if EMAIL else ".")
 ASK_LINE = (f"Email {MAIL}, call or text " if EMAIL else "Call or text ") + f'<a href="tel:{TEL}">{PHONE}</a>'
-UPDATED = "December 12, 2026"
-PRIVACY_UPDATED = "December 13, 2026"     # the contact form
+UPDATED = "December 13, 2026"
+PRIVACY_UPDATED = "December 13, 2026"     # the contact form; voice, Groq and Cloudflare
 # The contact form's Web3Forms key ("Rosty website" in his dashboard). Web3Forms keys are public by design: they only
 # let a page send to the one inbox the form is linked to.
 WEB3FORMS_KEY = "44b02e0c-444c-4eee-ad5f-980b98cdd034"
@@ -61,7 +62,12 @@ def faq(items):
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
 
 
-def layout(name, title, desc, body):
+QR = "https://qr.rostyai.com"
+# Aurora, Rosty's own assistant: the same line a business puts on its website, with Rosty's own page (liveqr-server/src/house.js).
+BUBBLE = f'<script src="{QR}/embed.js" data-code="rosty" data-label="Ask Aurora" data-color="#F2600F" async></script>'
+
+
+def layout(name, title, desc, body, bubble=True):
     links = []
     for href, label in NAV:
         cur = ' aria-current="page"' if href == name else ""
@@ -102,13 +108,14 @@ def layout(name, title, desc, body):
 <div class="cols">
 <div><a class="brand" href="index.html"><img src="assets/rosty-mark.png" alt="" width="38" height="38"><span>Rosty<b>.</b></span></a>
 <p>AI that works for local business, set up by someone nearby.</p><p>Live QR is our sister company.</p></div>
-<div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a></div>
-<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a></div>
+<div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a><a href="chat.html">Ask Aurora</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="website-chat.html">Chat on your website</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 <div><h4>Reach us</h4>{FOOT_REACH}</div>
 </div>
 <div class="fine">© {YEAR} Rosty. All rights reserved.</div>
 </div></footer>
+{BUBBLE if bubble else ""}
 </body>
 </html>
 """
@@ -333,12 +340,13 @@ def assistants():
 {card("chat", "Answers from your info", "Your menu, hours, prices and policies. You approve what it knows.", row=True)}
 {card("hand", "Hands off to you", "When a customer needs a person, the message comes to you in Rosty.", row=True)}
 {card("brain", "Learns your answers", "Correct it once and it remembers, so the next customer gets it right.", row=True)}
-{card("sales", "See what customers ask", "A weekly look at the questions it answered and what people want most.", row=True)}
+{card("mic", "Ask out loud", "One tap and customers can talk to it, or type. It answers in a natural voice.", row=True)}
 </div></div></section>
 
 <section class="block lav"><div class="wrap split">
-<div><h2>Set up with you, in plain words</h2><p style="color:var(--grey)">Your rep sits down with you, gathers what customers usually ask, and gives your assistant its name and voice. You see every answer it knows, and you can change any of them.</p></div>
-<div class="card"><h3>What it is, and isn’t</h3>{ticks(["It answers by chat on your website and your Live QR codes.", "It answers from what you gave it, and says so when it doesn’t know.",
+<div><h2>Set up with you, in plain words</h2><p style="color:var(--grey)">Your rep sits down with you, gathers what customers usually ask, and gives your assistant its name and voice. You see everything it knows, and you can change any of it.</p>
+<p><a class="more" href="chat.html">Try ours: ask Aurora about Rosty →</a></p><p><a class="more" href="website-chat.html">How it goes on your website →</a></p></div>
+<div class="card"><h3>What it is, and isn’t</h3>{ticks(["It answers on your website and your Live QR codes, by typing or out loud.", "It answers from what you gave it, and says so when it doesn’t know.",
       "It hands customers to you when they need a person.", "It doesn’t answer phone calls."])}</div>
 </div></section>
 
@@ -451,6 +459,61 @@ def demos():
 """
     return layout("demos.html", "Demos", "Videos and how-tos for Rosty: routines, loops, bots, Live QR codes, sales trips, lead lists, "
                   "email campaigns, forms and pairing your phone.", body)
+
+
+# The same steps as in the app (Live QR ▸ Website chat, LiveQRSite.builders in LiveQRWebsite.swift; tests/test_liveqr.py compares them).
+BUILDERS = [
+    ("WordPress", "Plugins ▸ Add New ▸ Upload Plugin ▸ choose live-qr-chat.zip (the button below) ▸ Activate. Then Settings ▸ Live QR Chat: paste the line and save. On wordpress.com, plugins need a plan that has them."),
+    ("Wix", "Dashboard ▸ Settings ▸ Custom Code ▸ Add Custom Code. Paste the line, choose All pages and Body - end, then Apply. The site must be published with its own domain, which is a paid plan."),
+    ("Squarespace", "Search the menu for Code Injection, paste the line into Footer and save. It needs the Core plan or higher (Business on older plans)."),
+    ("Shopify", "Online Store ▸ Themes ▸ the ⋯ button ▸ Edit code ▸ layout/theme.liquid. Paste the line just above </body> and save. Only on one page: Customize ▸ Add section ▸ Custom Liquid."),
+    ("Square Online", "Website ▸ Settings ▸ Tracking Tools ▸ Add new code. Give it a name, paste the line, choose End of body, save, then publish the site."),
+    ("GoDaddy", "Edit site ▸ Add Section ▸ HTML. Choose In the page above, paste the line and set the box's height to 600. GoDaddy puts it in a box of its own, so the round button doesn't work there and customers type instead of talk."),
+    ("Webflow", "Site settings ▸ Custom code ▸ Footer code. Paste the line, save and publish. It needs a paid site or workspace plan."),
+    ("Weebly", "Settings ▸ SEO ▸ Footer Code. Paste the line, save and publish."),
+    ("Google Sites", "Insert ▸ Embed ▸ Embed code. Choose In the page above, paste the line, then Next and Insert; drag the box taller. Google puts it in a box of its own, so the round button doesn't work there and customers type instead of talk."),
+    ("Anything else", "Paste the line just before </body> on each page, or send it to whoever looks after the website. If the website can't take code at all, link a button to the page itself."),
+]
+
+
+def website_chat():
+    steps = "".join(f'<details><summary>{n}</summary><p>{e(s)}</p></details>' for n, s in BUILDERS)
+    line = e('<script src="https://qr.rostyai.com/embed.js" data-code="your-code" async></script>')
+    body = f"""
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">In every Rosty plan</span><h1>Put your assistant on your website</h1>
+<p class="lead">One line of code. The same assistant that answers your Live QR codes answers on your website, in your colors, by typing or out loud.</p>
+<p class="note">There’s one in the corner of this page. Go ahead, ask it something.</p></div>
+</div></section>
+<section class="block"><div class="wrap prose">
+<h2>1. Copy your line</h2>
+<p>In Rosty, open <b>Live QR</b>, your business, then <b>Website chat</b>. Pick the button’s words, color and side, look at the preview, and press <b>Copy</b>. It looks like this:</p>
+<pre class="line">{line}</pre>
+<h2>2. Paste it on your website</h2>
+<div class="faq">{steps}</div>
+<p style="margin-top:18px"><a class="btn line" href="{QR}/_/live-qr-chat.zip">The WordPress plugin</a></p>
+<h2>3. Change it anytime, without touching the website</h2>
+<p>New hours, a new price, something sold out: change it in Rosty and the assistant knows. The line stays the same.</p>
+<h2>Good to know</h2>
+{ticks(["It stands in its own frame: it can’t read your website, and your website can’t read the conversation.", "It says it’s an AI assistant, and says so when it doesn’t know something.",
+        "It never asks for card numbers or passwords.", "Stuck? Your rep puts it on for you."])}
+</div></section>
+<section class="block lav"><div class="wrap">{ready_band()}</div></section>
+"""
+    return layout("website-chat.html", "Chat on your website", "Put your Rosty assistant on your website with one line of code: steps for WordPress, Wix, Squarespace, Shopify, "
+                  "Square Online, GoDaddy, Webflow, Weebly and Google Sites.", body)
+
+
+def chat():
+    body = f"""
+<section class="block"><div class="wrap">
+<div class="head center"><h1>Ask Aurora</h1><p>Aurora is Rosty’s own AI assistant, and the same kind your customers would talk to. Tap <b>Talk</b> or type.</p></div>
+<script src="{QR}/embed.js" data-code="rosty" data-mode="page" data-height="860" async></script>
+<noscript><p class="center"><a class="btn violet" href="{QR}/rosty">Open Aurora’s page</a></p></noscript>
+<p class="fine center">On a phone, <a href="{QR}/rosty">open it full screen</a>. Want to see a customer’s side? <a href="{QR}/demo-pizza">Try the sample pizza shop</a>.</p>
+</div></section>
+"""
+    return layout("chat.html", "Ask Aurora", "Talk to Aurora, Rosty's own AI assistant: what Rosty does, what it costs and how a talking QR code works.", body, bubble=False)
 
 
 def about():
@@ -568,7 +631,9 @@ def privacy():
 <p>When you or your assistant use AI, the text needed to answer that request is sent through our service to the AI model providers we work with, and the answer comes back to you. We pass these requests through without keeping their content, we don’t use them for advertising, and we choose providers whose terms let us keep your business information out of their model training wherever we can.</p>
 
 <h2>Your assistant’s conversations</h2>
-<p>When customers chat with your named assistant on your website or your codes, their messages are used to answer them. Conversations that need you are passed to you in Rosty. We keep counts (how many questions, which topics) for your reports, not your customers’ personal details.</p>
+<p>When customers ask your assistant something, on your website, your codes or ours, by typing or out loud, their words are used to answer them and then they’re gone: we don’t keep the questions, the answers or any recording. Messages and requests that need you are passed to you in Rosty. We count how many answers were given each day, not who asked or what.</p>
+<p>If a customer taps Talk, their phone asks them first. Their microphone is used only while the page shows that it’s listening, it turns itself off after 30 quiet seconds, and what they say is sent as a short sound clip, turned into words and thrown away.</p>
+<p>The companies that do this work for us are <b>Groq</b> (understanding speech and writing answers, with its zero data retention setting on) and <b>Cloudflare</b> (our servers, the voice that answers, and AI when Groq is busy). Neither may train its models on it.</p>
 
 <h2>Live QR codes</h2>
 <p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>
@@ -580,7 +645,8 @@ def privacy():
 <p>If you connect a bank in Rosty’s Money app, the connection runs through the provider you connect with, and its access keys are kept in your device’s secure keychain. We never see your bank password.</p>
 
 <h2>This website</h2>
-<p>This site uses no cookies, no analytics and no advertising trackers. It’s hosted on GitHub Pages, whose servers handle requests for the pages.</p>
+<p>This site uses no cookies, no analytics and no advertising trackers. Its pages are served by GitHub or Cloudflare, whose servers handle each request.</p>
+<p>The round button in the corner opens Aurora, our own AI assistant, in a frame of its own. Nothing is sent until you type or talk to it, and then it works as described above.</p>
 <p>If you write to us on the <a href="contact.html">contact page</a>, what you type (your name, email, message and anything else you fill in) is delivered to our inbox by Web3Forms, a form service, and we use it to answer you.</p>
 
 <h2>Sharing</h2>
@@ -617,7 +683,7 @@ def terms():
 <li>You’re responsible for the information you give your assistant and for what you publish with Rosty. Review what your assistant knows, and keep it current.</li></ul>
 
 <h2>AI answers</h2>
-<p>AI can make mistakes. Your assistant answers from the information you gave it, but check anything important, and tell your rep when an answer needs fixing.</p>
+<p>The assistants on Live QR codes and websites are AI, not people, and they say so. AI can make mistakes. Your assistant answers from the information you gave it, but check anything important, and tell your rep when an answer needs fixing.</p>
 
 <h2>Your content</h2>
 <p>What you put into Rosty stays yours. You let us process it only to provide the service to you.</p>
@@ -643,7 +709,7 @@ def not_found():
 
 
 PAGES = {"index.html": home, "live-qr.html": live_qr, "assistants.html": assistants, "automation.html": automation,
-         "plans.html": plans, "demos.html": demos, "about.html": about, "contact.html": contact, "support.html": support,
+         "plans.html": plans, "demos.html": demos, "about.html": about, "chat.html": chat, "website-chat.html": website_chat, "contact.html": contact, "support.html": support,
          "privacy.html": privacy, "terms.html": terms, "404.html": not_found}
 
 

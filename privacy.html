@@ -37,7 +37,9 @@
 <p>When you or your assistant use AI, the text needed to answer that request is sent through our service to the AI model providers we work with, and the answer comes back to you. We pass these requests through without keeping their content, we don’t use them for advertising, and we choose providers whose terms let us keep your business information out of their model training wherever we can.</p>
 
 <h2>Your assistant’s conversations</h2>
-<p>When customers chat with your named assistant on your website or your codes, their messages are used to answer them. Conversations that need you are passed to you in Rosty. We keep counts (how many questions, which topics) for your reports, not your customers’ personal details.</p>
+<p>When customers ask your assistant something, on your website, your codes or ours, by typing or out loud, their words are used to answer them and then they’re gone: we don’t keep the questions, the answers or any recording. Messages and requests that need you are passed to you in Rosty. We count how many answers were given each day, not who asked or what.</p>
+<p>If a customer taps Talk, their phone asks them first. Their microphone is used only while the page shows that it’s listening, it turns itself off after 30 quiet seconds, and what they say is sent as a short sound clip, turned into words and thrown away.</p>
+<p>The companies that do this work for us are <b>Groq</b> (understanding speech and writing answers, with its zero data retention setting on) and <b>Cloudflare</b> (our servers, the voice that answers, and AI when Groq is busy). Neither may train its models on it.</p>
 
 <h2>Live QR codes</h2>
 <p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>
@@ -49,7 +51,8 @@
 <p>If you connect a bank in Rosty’s Money app, the connection runs through the provider you connect with, and its access keys are kept in your device’s secure keychain. We never see your bank password.</p>
 
 <h2>This website</h2>
-<p>This site uses no cookies, no analytics and no advertising trackers. It’s hosted on GitHub Pages, whose servers handle requests for the pages.</p>
+<p>This site uses no cookies, no analytics and no advertising trackers. Its pages are served by GitHub or Cloudflare, whose servers handle each request.</p>
+<p>The round button in the corner opens Aurora, our own AI assistant, in a frame of its own. Nothing is sent until you type or talk to it, and then it works as described above.</p>
 <p>If you write to us on the <a href="contact.html">contact page</a>, what you type (your name, email, message and anything else you fill in) is delivered to our inbox by Web3Forms, a form service, and we use it to answer you.</p>
 
 <h2>Sharing</h2>
@@ -70,12 +73,13 @@
 <div class="cols">
 <div><a class="brand" href="index.html"><img src="assets/rosty-mark.png" alt="" width="38" height="38"><span>Rosty<b>.</b></span></a>
 <p>AI that works for local business, set up by someone nearby.</p><p>Live QR is our sister company.</p></div>
-<div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a></div>
-<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a></div>
+<div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a><a href="chat.html">Ask Aurora</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="website-chat.html">Chat on your website</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 <div><h4>Reach us</h4><a href="tel:+18648241536">(864) 824-1536</a></div>
 </div>
 <div class="fine">© 2026 Rosty. All rights reserved.</div>
 </div></footer>
+<script src="https://qr.rostyai.com/embed.js" data-code="rosty" data-label="Ask Aurora" data-color="#F2600F" async></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+# rostyai.com: Cloudflare Workers static assets. Deploy: ./deploy.sh (the same sign-in as ~/Developer/Rostyslav/relay).
+name = "rosty-site"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "rostyai.com", custom_domain = true }, { pattern = "www.rostyai.com", custom_domain = true }]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true

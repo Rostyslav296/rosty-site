@@ -223,3 +223,4 @@ section.block.lav { background: var(--lav); }
 .sent h3 { margin: 0 0 6px; color: var(--deep); }
 .sent p { margin: 0; }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; padding: 22px; } }
+pre.line { background: #1C1230; color: #FFE7D3; border-radius: 12px; padding: 14px 16px; font: 14px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0; }

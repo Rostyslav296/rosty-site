@@ -1,0 +1,6 @@
+*
+!*.html
+!sitemap.xml
+!robots.txt
+!assets
+!assets/**

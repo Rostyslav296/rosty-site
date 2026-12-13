@@ -24,6 +24,10 @@ CONTACT_TICKS = ([f"Email: {MAIL}"] if EMAIL else []) + [f'Call or text: <a href
 HELP_LINE = f'Text or call your Rosty rep, or us at <a href="tel:{TEL}">{PHONE}</a>' + (f"; email {MAIL}." if EMAIL else ".")
 ASK_LINE = (f"Email {MAIL}, call or text " if EMAIL else "Call or text ") + f'<a href="tel:{TEL}">{PHONE}</a>'
 UPDATED = "December 12, 2026"
+PRIVACY_UPDATED = "December 13, 2026"     # the contact form
+# The contact form's Web3Forms key ("Rosty website" in his dashboard). Web3Forms keys are public by design: they only
+# let a page send to the one inbox the form is linked to.
+WEB3FORMS_KEY = "44b02e0c-444c-4eee-ad5f-980b98cdd034"
 YEAR = "2026"
 
 NAV = [("live-qr.html", "Smart QR"), ("assistants.html", "Assistants"), ("automation.html", "Automation"),
@@ -471,6 +475,50 @@ def about():
                   "set up in person. Locally owned in East Tennessee.", body)
 
 
+FORM_TOPICS = ["A visit and a live demo", "Smart Live QR codes", "An assistant for my website or store", "Rosty Automation or Custom",
+               "Help with something I have", "Something else"]
+# Sends without leaving the page; with JavaScript off the form posts normally and comes back to #sent.
+FORM_JS = """<script>
+(function () {
+  var f = document.getElementById("ask"), note = document.getElementById("ask-note"), b = f.querySelector("button");
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    b.disabled = true; b.textContent = "Sending…"; note.textContent = "";
+    var data = new FormData(f); data.delete("redirect");
+    fetch(f.action, { method: "POST", headers: { Accept: "application/json" }, body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.success) throw 0; f.reset(); location.hash = "sent"; document.getElementById("sent").focus(); })
+      .catch(function () { note.textContent = "That didn’t go through. Please try again, or call or text us."; })
+      .then(function () { b.disabled = false; b.textContent = "Send"; });
+  });
+})();
+</script>"""
+
+
+def contact_form():
+    topics = "".join(f"<option>{e(t)}</option>" for t in FORM_TOPICS)
+    return f"""
+<section class="block tint" id="write"><div class="wrap ask">
+<div class="head"><h2>Write to us</h2><p>Tell us about your business and we’ll get back to you.</p></div>
+<div class="sent" id="sent" tabindex="-1" role="status"><h3>Thank you, we’ve got your message.</h3><p>A Rosty rep will get back to you. In a hurry? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p></div>
+<form class="card form" id="ask" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+<input type="hidden" name="subject" value="New message from rostyai.com">
+<input type="hidden" name="from_name" value="Rosty website">
+<input type="hidden" name="redirect" value="{SITE}contact.html#sent">
+<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Business<input name="business" autocomplete="organization" maxlength="120"></label>
+<label>Email<input type="email" name="email" autocomplete="email" maxlength="160" required></label>
+<label>Phone <span>optional</span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+<label class="full">What’s it about?<select name="topic">{topics}</select></label>
+<label class="full">Message<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+<div class="full send"><button class="btn primary" type="submit">Send</button><p class="fine" id="ask-note" role="alert"></p></div>
+<p class="fine full">Please don’t send passwords or card numbers. How we use this: <a href="privacy.html">privacy policy</a>.</p>
+</form></div></section>
+{FORM_JS}"""
+
+
 def contact():
     body = f"""
 <section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
@@ -483,6 +531,7 @@ def contact():
 <div class="card"><h3>Reach us</h3>{ticks(CONTACT_TICKS)}</div>
 <div class="card"><h3>Already a customer?</h3><p>Text your rep, or see the <a href="support.html">support page</a> for subscriptions, codes and your data.</p></div>
 </div></section>
+{contact_form()}
 """
     return layout("contact.html", "Contact", "Talk to a Rosty rep: a visit to your business, a live demo and answers to your questions.", body)
 
@@ -509,7 +558,7 @@ def support():
 def privacy():
     body = f"""
 <section class="block"><div class="wrap prose">
-<h1>Privacy policy</h1><p class="stamp">Last updated {UPDATED}</p>
+<h1>Privacy policy</h1><p class="stamp">Last updated {PRIVACY_UPDATED}</p>
 <p>This policy explains what Rosty (“we”, “us”) collects when you use the Rosty apps for Mac, iPhone and Windows, the Live QR codes that come with Rosty plans, and this website, and what we do with it. In short: your business records stay on your devices, we use what we receive only to run the service, and we never sell it.</p>
 
 <h2>Your records stay on your devices</h2>
@@ -532,9 +581,10 @@ def privacy():
 
 <h2>This website</h2>
 <p>This site uses no cookies, no analytics and no advertising trackers. It’s hosted on GitHub Pages, whose servers handle requests for the pages.</p>
+<p>If you write to us on the <a href="contact.html">contact page</a>, what you type (your name, email, message and anything else you fill in) is delivered to our inbox by Web3Forms, a form service, and we use it to answer you.</p>
 
 <h2>Sharing</h2>
-<p>We don’t sell your information. We share it only with the services that run Rosty (AI model providers, hosting, the stores and payment providers) to do the job you asked for, or when the law requires it.</p>
+<p>We don’t sell your information. We share it only with the services that run Rosty (AI model providers, hosting, our contact form’s delivery, the stores and payment providers) to do the job you asked for, or when the law requires it.</p>
 
 <h2>Children</h2>
 <p>Rosty is a tool for businesses and isn’t meant for children under 13.</p>
@@ -608,5 +658,5 @@ if __name__ == "__main__":
         f.write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     with open(os.path.join(ROOT, "CNAME"), "w", encoding="utf-8") as f:     # GitHub Pages' custom domain
-        f.write(DOMAIN + "\n")
+        f.write(DOMAIN)
     print("built", len(PAGES), "pages")

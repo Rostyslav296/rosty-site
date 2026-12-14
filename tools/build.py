@@ -131,12 +131,12 @@ PROBLEMS = [("Customers ask the same questions all day.", "Hours, menu, prices, 
             ("Follow-ups slip through the cracks.", "Quotes, callbacks, reorders: there’s no time to chase them all."),
             ("Nights go to paperwork.", "Schedules, emails, numbers and lists, after the doors close.")]
 
-INDUSTRIES = [("cup", "Restaurants &amp; cafés", ["Menu assistant on every table code", "“86 the brisket”: the menu code updates by voice",
+INDUSTRIES = [("cup", "Restaurants &amp; cafés", ["Answers and orders from every table code", "“86 the brisket”: every table knows at once",
                                                   "Specials email to your regulars", "Review link on every receipt"]),
               ("scissors", "Salons &amp; barbers", ["Booking code at the chair and the window", "Day-before reminders",
                                                     "Rebook nudges after five weeks", "New-client welcome email"]),
               ("wrench", "Auto &amp; tire shops", ["Quote follow-ups after two days", "Tire-season reminders to past customers",
-                                                   "Service prices on a counter code", "Review request after pickup"]),
+                                                   "What fits and what’s in stock, on a counter code", "Review request after pickup"]),
               ("bag", "Retail &amp; boutiques", ["New-arrivals email", "“Do you have it in a medium?” answered",
                                                  "Birthday notes for your best customers", "Weekly sales numbers"]),
               ("spray", "Cleaning &amp; home services", ["Quotes gathered from a simple form", "Visit reminders the day before",
@@ -146,7 +146,7 @@ INDUSTRIES = [("cup", "Restaurants &amp; cafés", ["Menu assistant on every tabl
 
 ROSTY_PLANS = [
     ("Assistant", "49", "An assistant that answers for you, and smart codes.", "band-a", False,
-     ["A named AI assistant on your site and codes", "Live QR AI Pro included", "Agenda, calendar, email, notes and files",
+     ["A named AI assistant on your website and codes", "Live QR AI Pro included", "Orders and requests at your counter", "Agenda, calendar, email, notes and files",
       "Rosty on your Mac, iPhone and PC", "AI included: no accounts or keys", "Demos and how-tos"]),
     ("Automation", "99", "Your assistant, plus work that does itself.", "band-b", True,
      ["Everything in Assistant", "Routines and loops that run themselves", "Bots: Administrator, Sales Agent, Digital Marketer, Form Filler",
@@ -164,14 +164,14 @@ QR_PLANS = [
      ["Change where codes go anytime, no reprints", "Scans counted by code, day and hour", "Your logo, colors and art codes",
       "Change them in the Live QR app, or text your rep", "Your kit printed and placed in person", "Month to month"]),
     ("AI Pro", "24.99", "/mo", "+ $99 setup", "Live codes with AI that answers for you.", "band-q3", False,
-     ["Everything in Live", "Talk-to-your-menu assistant on your codes", "1-tap review writer for every customer",
-      "Voice updates: say it, and the code changes", "Early access to new AI tools"]),
+     ["Everything in Live", "Answers customers from your menu, out loud or typed", "Orders and requests ring at your counter",
+      "What’s in stock, with your prices", "1-tap review writer for every customer", "Say it, and the code changes"]),
 ]
 
 FAQ_MAIN = [("Do I need to be good with computers?", "No. Your rep sets it up with you, and you talk to Rosty in plain words."),
             ("Which devices does it run on?", "Mac, iPhone and Windows PCs. Your records stay in step between them."),
             ("Does the AI cost extra?", "No. AI is included in every plan: there are no accounts or keys to set up."),
-            ("Does it answer my phone?", "Not today. Rosty answers by chat on your website and your codes."),
+            ("Does it answer my phone?", "Not today. Rosty answers on your website and your codes, out loud or typed."),
             ("Is there a contract?", "A short, plain-language service agreement covers your setup and plan. There’s no long-term "
                                      "commitment: plans are month to month, and you can cancel anytime."),
             ("Is my information private?", "Your records live on your own devices, and the assistant only knows what you give it. "
@@ -205,7 +205,7 @@ def qr_plans():
 def ladder():
     steps = [("s1", "band-q1", "Live QR Codes", "$99", "one time", "3 custom codes in your colors, printed on 10 pieces. Fixed codes, no app.", ""),
              ("s2", "band-q2", "Live QR Live", "$9.99", "/mo + $99 setup", "Change where codes go anytime, and count every scan.", ""),
-             ("s3", "band-q3", "Live QR AI Pro", "$24.99", "/mo + $99 setup", "Talk-to-your-menu, the review writer, voice updates.", ""),
+             ("s3", "band-q3", "Live QR AI Pro", "$24.99", "/mo + $99 setup", "Answers, orders and requests from your codes, and the review writer.", ""),
              ("s4", "band-a", "Rosty", "$49", "/mo and up", "AI Pro included, plus your assistant and automation.", " rosty")]
     return '<div class="ladder">' + "".join(
         f'<div class="step {s}{extra}"><div class="sh {b}">{n}</div><div class="sb"><div class="p">{p}</div><div class="u">{u}</div><p>{d}</p></div></div>'
@@ -255,7 +255,7 @@ def home():
 <section class="block"><div class="wrap">
 <div class="head center"><h2>Three ways Rosty helps</h2></div>
 <div class="grid g3">
-{card("qr", "Smart Live QR codes", "Customers scan and ask your menu anything. You change what a code does by just saying so.", ("live-qr.html", "Smart codes"))}
+{card("qr", "Smart Live QR codes", "Customers scan to ask, order or see what’s in stock. You change it anytime, with no reprint.", ("live-qr.html", "Smart codes"))}
 {card("chat", "A named assistant", "Rosa at Corner Cafe, Max at Main Street Tire: it answers on your site and every code, any hour.", ("assistants.html", "Assistants"))}
 {card("loops", "Work that does itself", "Routines and loops run your briefs, follow-ups, reminders and numbers every day.", ("automation.html", "Automation"))}
 </div></div></section>
@@ -283,28 +283,47 @@ def home():
 
 
 def live_qr():
-    jobs = [("star", "Google reviews", "Happy customers land right on your review page."), ("cup", "Menu", "Your menu on every phone; update prices without reprinting."),
+    jobs = [("star", "Google reviews", "Every customer gets a one-tap way to your review page."), ("cup", "Menu", "Your menu on every phone; update prices without reprinting."),
             ("check", "Guest Wi-Fi", "Customers join in one scan, no password to spell out."), ("leads", "Social pages", "Turn walk-ins into followers you can reach again."),
-            ("calendar", "Bookings", "Straight to your booking page, open around the clock."), ("bag", "Order online", "Takeout and pickup orders from the table or the window."),
+            ("calendar", "Bookings", "Straight to your booking page, open around the clock."), ("bag", "Order online", "Takeout and pickup orders from the table or the window, ringing at your counter."),
             ("forms", "Specials &amp; coupons", "This week’s deal today, next week’s tomorrow, same code."), ("email", "Contact card", "Save your business to their phone’s contacts in one tap.")]
     jl = "".join(card(ic, t, d, row=True) for ic, t, d in jobs)
+    tries = "".join(card(ic, t, d, (f"{QR}/demo-{k}", "Open it")) for ic, t, d, k in (
+        ("cup", "Pizza shop", "Ask what’s gluten free, or order a large pie.", "pizza"),
+        ("wrench", "Tire shop", "Pick a car and see what fits, with prices.", "tires"),
+        ("cup", "Coffee shop", "Join the Wi-Fi, see the menu, ask about oat milk.", "coffee"),
+        ("scissors", "Salon", "Prices, the difference between two colors, and a time that suits you.", "salon"),
+        ("bag", "Boutique", "Ask for a size and see if it’s in stock.", "boutique"),
+        ("dumbbell", "Gym", "The class schedule and a free first visit.", "gym")))
     body = f"""
 <section class="hero light"><div class="wrap">
 <div><span class="kicker">Live QR AI Pro · in every Rosty plan</span><h1>Smart codes with a brain</h1>
-<p class="lead">Your Live QR codes connect to Rosty. Customers scan and ask your menu anything; you change what a code does by just saying so. Printed once, live forever.</p>
+<p class="lead">Customers scan, then ask, order or join the Wi-Fi on one page in your colors. No app for them to download, and you change it anytime without printing again.</p>
 <div class="actions"><a class="btn primary" href="#plans">Live QR plans</a><a class="btn line" href="plans.html">Rosty plans</a></div></div>
 <div class="art">{art("ask-menu", "A customer asks the Corner Cafe menu what is gluten free and gets an answer.", 300, 420)}</div>
 </div></section>
 
 <section class="block"><div class="wrap split wide-art">
 <div class="wide">{art("art-code", "An art QR code in violet and ember dots with the Rosty mark in the middle.", 300, 250)}</div>
-<div><h2>Every code can talk</h2>
+<div><h2>One scan, and it answers</h2>
 <div class="grid" style="gap:14px">
-{card("chat", "Talk to your menu", "Customers ask “what’s gluten free?” or “can you cater?” and get answers from your own info.", row=True)}
-{card("star", "1-tap review writer", "Helps a customer put their visit into words in one tap. Every customer gets your review link.", row=True)}
-{card("mic", "Voice updates", "Say “switch the door code to brunch until Sunday 3 PM” and it’s done.", row=True)}
-{card("qr", "Art codes", "Codes in your brand colors and patterns, checked to scan before they print.", row=True)}
+{card("chat", "Answers from your menu", "“What’s gluten free?” “Are you open Sunday?” Customers ask out loud or type, and get answers from your own info.", row=True)}
+{card("bag", "Orders at your counter", "Orders, call backs and check-ins ring on your phone, tablet or computer. Customers pay you in person.", row=True)}
+{card("wrench", "What’s in stock?", "Tires, parts, sizes: customers see what you have and the price, and ask you to hold it.", row=True)}
+{card("check", "Sold out? One tap", "Change an item or a price once, and every code in the place knows.", row=True)}
 </div></div></div></section>
+
+<section class="block"><div class="wrap">
+<div class="head"><h2>Try one now</h2><p>Sample shops, all made up, all working. Open one on your phone the way your customers would.</p></div>
+<div class="grid g3">{tries}</div></div></section>
+
+<section class="block"><div class="wrap">
+<div class="head"><h2>It also does this</h2></div>
+<div class="grid g3">
+{card("star", "1-tap review writer", "Helps a customer put their visit into words. Every customer gets your review link.", row=True)}
+{card("mic", "Change it by saying so", "“Switch the door code to brunch until Sunday 3 PM,” and it’s done.", row=True)}
+{card("qr", "Art codes", "Codes in your brand colors and patterns, checked to scan before they print.", row=True)}
+</div></div></section>
 
 <section class="block lav"><div class="wrap">
 <div class="head"><h2>One code, every job</h2><p>Each Live QR code can open any of these, and you can switch it from one to another whenever your business needs.</p></div>
@@ -324,8 +343,8 @@ def live_qr():
 <div style="margin-top:28px">{EARLY}</div>
 </div></section>
 """
-    return layout("live-qr.html", "Smart Live QR codes", "Live QR codes connected to Rosty: customers scan and ask your menu, a 1-tap review writer, "
-                  "voice updates and art codes. Codes from $99 once or $9.99 a month.", body)
+    return layout("live-qr.html", "Smart Live QR codes", "Customers scan and ask your menu, order, or see what's in stock, on a page in your colors. "
+                  "Change it anytime without reprinting. Codes from $99 once or $9.99 a month.", body)
 
 
 def assistants():
@@ -548,7 +567,7 @@ def chat():
 <p class="fine center">On a phone, <a href="{QR}/rosty">open it full screen</a>. Want to see a customer’s side? <a href="{QR}/demo-pizza">Try the sample pizza shop</a>.</p>
 </div></section>
 """
-    return layout("chat.html", "Ask Aurora", "Talk to Aurora, Rosty's own AI assistant: what Rosty does, what it costs and how a talking QR code works.", body, bubble=False)
+    return layout("chat.html", "Ask Aurora", "Talk to Aurora, Rosty's own AI assistant: what Rosty does, what it costs and how a code that answers works.", body, bubble=False)
 
 
 def about():

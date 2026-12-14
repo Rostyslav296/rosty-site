@@ -9,6 +9,7 @@ this site but the business contact details he gave on 2026-12-12 (CONTACT below)
 """
 import html
 import os
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://rostyai.com/"            # Rosty's domain since 2026-12-12 (Cloudflare; CNAME is GitHub Pages', kept for a quick way back)
@@ -109,7 +110,7 @@ def layout(name, title, desc, body, bubble=True):
 <div><a class="brand" href="index.html"><img src="assets/rosty-mark.png" alt="" width="38" height="38"><span>Rosty<b>.</b></span></a>
 <p>AI that works for local business, set up by someone nearby.</p><p>Live QR is our sister company.</p></div>
 <div><h4>Rosty</h4><a href="live-qr.html">Smart QR</a><a href="assistants.html">Assistants</a><a href="automation.html">Automation</a><a href="plans.html">Plans</a><a href="demos.html">Demos</a><a href="chat.html">Ask Aurora</a></div>
-<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="website-chat.html">Chat on your website</a></div>
+<div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="account.html">My account</a><a href="website-chat.html">Chat on your website</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 <div><h4>Reach us</h4>{FOOT_REACH}</div>
 </div>
@@ -609,7 +610,8 @@ def support():
 <div class="card"><h3>Get help</h3>{ticks([HELP_LINE, "Open the Demos app in Rosty for videos and how-tos.",
      "Ask Rosty itself: “how do I set a reminder?” gets you the steps."])}</div>
 <div class="card"><h3>Manage your subscription</h3>{ticks(["iPhone or iPad: Settings › your name › Subscriptions.", "Mac: App Store › your name › Account Settings › Subscriptions.",
-     "Windows: your Microsoft account › Services &amp; subscriptions."])}</div>
+     "Windows: your Microsoft account › Services &amp; subscriptions.",
+     'Paid by card, on a free trial, or a device to sign out: <a href="account.html">your account page</a>, or Account in Rosty.'])}</div>
 <div class="card"><h3>Change a Live QR code</h3><p>Change it yourself in the Live QR app or in Rosty, or text your rep and we push the change to your code. Fixed codes (the one-time plan) need a reprint to change.</p></div>
 <div class="card"><h3>Your data</h3><p>Your records live on your own devices. To remove them, delete Rosty’s data on each device. To have your Live QR codes or assistant taken down, ask your rep. See our <a href="privacy.html">privacy policy</a>.</p></div>
 </div></section>
@@ -640,17 +642,25 @@ def privacy():
 <p>Nothing is paid on our pages: the customer pays the business, at the counter or on the business’s own checkout. Our pages never ask for a card number.</p>
 <p>Some shops let Rosty fill in their own order page. Then a browser on our service opens that page and types the order, with the name and phone number the customer gave, while the customer watches. That shop receives the order as if the customer had typed it. The browser is closed afterwards and keeps nothing.</p>
 
+<h2>Your Rosty account</h2>
+<p>If you sign in to Rosty, our service keeps your email address, your business’s name, your plan (which one, until when, and whether Apple, a card, a trial key or your rep pays for it) and the list of devices that are signed in: what kind each is and when it was last seen. We use your address to send you the six numbers you sign in with and, if you’re on a free trial, a note before it ends. We don’t send advertising to it. There is no password.</p>
+<p>On our website, your browser keeps you signed in only until you close the tab. It also keeps one random number, so this browser shows as one device in your list and not a new one each time.</p>
+<p>You can delete the account yourself, in Rosty (Account) or on <a href="account.html">your account page</a>. That deletes all of the above from our service and signs every device out. Your records stay on your own devices.</p>
+
+<h2>Your devices and apps from your rep</h2>
+<p>When your Rosty is connected to our service, each device tells it a random number made for that device, what kind of device it is and its system version, the version of Rosty and of your setup, and when it last checked in. If your rep sent you a small app, such as Staff training, it also says that the device has it and the day it was last opened. It never says what you wrote in it: that stays on your devices. Delete an app in Rosty and it goes from your devices and our server, with everything in it; we keep only its id, the day, and whether you or your rep deleted it, so it can’t come back.</p>
+
 <h2>Live QR codes</h2>
 <p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>
 
 <h2>Payments</h2>
-<p>Rosty subscriptions are bought and managed through the App Store or the Microsoft Store, which handle your payment details; we never see your card. If you pay us directly for a QR setup, the payment is handled by our payment provider, not stored by us.</p>
+<p>Rosty subscriptions are bought and managed through the App Store or the Microsoft Store, or by card on our website, where the payment page belongs to <b>Stripe</b>. They handle your payment details; we never see your card number. A free trial key needs no card. If you pay us directly for a QR setup, the payment is handled by our payment provider, not stored by us.</p>
 
 <h2>Bank connections</h2>
 <p>If you connect a bank in Rosty’s Money app, the connection runs through the provider you connect with, and its access keys are kept in your device’s secure keychain. We never see your bank password.</p>
 
 <h2>This website</h2>
-<p>This site uses no cookies, no analytics and no advertising trackers. Its pages are served by GitHub or Cloudflare, whose servers handle each request.</p>
+<p>This site sets no cookies and uses no analytics and no advertising trackers. Its pages are served by GitHub or Cloudflare, whose servers handle each request.</p>
 <p>The round button in the corner opens Aurora, our own AI assistant, in a frame of its own. Nothing is sent until you type or talk to it, and then it works as described above.</p>
 <p>If you write to us on the <a href="contact.html">contact page</a>, what you type (your name, email, message and anything else you fill in) is delivered to our inbox by Web3Forms, a form service, and we use it to answer you.</p>
 
@@ -661,7 +671,7 @@ def privacy():
 <p>Rosty is a tool for businesses and isn’t meant for children under 13.</p>
 
 <h2>Your choices</h2>
-<ul><li>Delete Rosty’s data on a device to remove your records from it.</li><li>Cancel your subscription anytime in your store account.</li><li>Ask your rep to take down your Live QR codes or your assistant.</li></ul>
+<ul><li>Delete Rosty’s data on a device to remove your records from it.</li><li>Cancel your subscription anytime: in your store account, or on your account page if you pay by card.</li><li>Delete your Rosty account, in Rosty or on your account page.</li><li>Ask your rep to take down your Live QR codes or your assistant.</li></ul>
 
 <h2>Changes and contact</h2>
 <p>If we change this policy, we’ll update the date above. Questions about privacy? {ASK_LINE}, or ask your Rosty rep.</p>
@@ -678,7 +688,8 @@ def terms():
 <p>These terms cover the Rosty apps, the Live QR codes that come with Rosty, and this website. By using them you agree to these terms.</p>
 
 <h2>Subscriptions</h2>
-<p>The Rosty app is free to download; a subscription bought in the app unlocks it. Subscriptions renew automatically each month until you cancel them in your App Store or Microsoft account. Billing, renewals and refunds are handled by the store under its own terms. Prices are shown in the app before you subscribe.</p>
+<p>The Rosty app is free to download; a subscription unlocks it on all your business’s devices. Subscriptions renew automatically each month until you cancel: in your App Store or Microsoft account if you bought it there, or on <a href="account.html">your account page</a> if you pay us by card. A store handles billing, renewals and refunds under its own terms. Prices are shown before you subscribe.</p>
+<p>A free trial key from your Rosty rep opens Rosty for one business, for the time written on it, starting the day it’s first used. It needs no card and never turns into a paid plan by itself. When it ends, Rosty locks, nothing is deleted, and you can still export your records.</p>
 
 <h2>QR setup and printed pieces</h2>
 <p>The one-time QR setup covers design, printing, the kit and setting it up in person, as agreed with your rep. Fixed codes always open the same thing; changing one means a reprint. Live codes can be changed while your Live QR or Rosty plan is active.</p>
@@ -706,6 +717,47 @@ def terms():
     return layout("terms.html", "Terms of use", "The terms for using Rosty: subscriptions, QR setup, using Rosty well, AI answers and your content.", body)
 
 
+def apps():
+    body = """
+<section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">Apps</span><h1>Small apps your rep can send</h1>
+<p class="lead">Made for your business, opened inside Rosty. You press Add, and you can delete one anytime, with everything in it.</p></div>
+</div></section>
+<section class="block"><div class="wrap"><div class="grid g2">
+<div class="card"><h3>Staff training</h3><p>Your menu, prices, allergies, food safety and “how we do it here”, as study cards and practice tests. New people learn them on a phone or tablet before their first shift.</p><p><a class="btn violet" href="apps/training/">Try it with a made-up diner</a></p></div>
+<div class="card"><h3>How they work</h3><p>Each one runs by itself, with no internet and no access to your phone or your other records. What your team writes in it stays on your own devices.</p><p>For Mac, iPhone and iPad, with any Rosty plan.</p></div>
+</div></div></section>
+"""
+    return layout("apps.html", "Apps", "Every small app a Rosty rep can send a business, with a copy of each to try.", body)
+
+
+# Where a business gets the apps. Until they are in the stores a rep puts them on its devices.
+GET_ROSTY = "Your Rosty rep puts Rosty on your iPhone, iPad or Mac with you."
+
+
+def account_page(which, title, desc, head, lead):
+    body = f"""
+<section class="hero light slim"><div class="wrap" style="grid-template-columns:1fr">
+<div class="center"><span class="kicker">{head}</span><h1>{title}</h1><p class="lead">{lead}</p></div>
+</div></section>
+<section class="block near"><div class="wrap account" id="account" data-page="{which}" data-get="{e(GET_ROSTY)}">
+<noscript><div class="card"><p>This page needs JavaScript. Switch it on in your browser, or {ASK_LINE[0].lower() + ASK_LINE[1:]} and we’ll do it with you.</p></div></noscript>
+</div></section>
+<script src="assets/account.js"></script>
+"""
+    return layout(which + ".html", title, desc, body, bubble=False)          # it would sit on the form's button on a phone
+
+
+def start():
+    return account_page("start", "Start with your key", "Open Rosty with the free trial key from your Rosty rep: no card, nothing to cancel.", "Free trial",
+                        "The key from your Rosty rep opens Rosty for your business. No card, and nothing to cancel.")
+
+
+def account():
+    return account_page("account", "Your account", "Your Rosty plan, the devices that are signed in, and your receipts.", "Account",
+                        "Your plan, your devices and your receipts.")
+
+
 def not_found():
     body = """<section class="block"><div class="wrap center"><h1>Page not found</h1><p style="color:var(--grey)">That page isn’t here.</p>
 <p><a class="btn violet" href="index.html">Go home</a></p></div></section>"""
@@ -714,7 +766,8 @@ def not_found():
 
 
 PAGES = {"index.html": home, "live-qr.html": live_qr, "assistants.html": assistants, "automation.html": automation,
-         "plans.html": plans, "demos.html": demos, "about.html": about, "chat.html": chat, "website-chat.html": website_chat, "contact.html": contact, "support.html": support,
+         "plans.html": plans, "demos.html": demos, "about.html": about, "chat.html": chat, "website-chat.html": website_chat, "contact.html": contact, "support.html": support, "apps.html": apps,
+         "start.html": start, "account.html": account,
          "privacy.html": privacy, "terms.html": terms, "404.html": not_found}
 
 
@@ -722,7 +775,14 @@ if __name__ == "__main__":
     for name, fn in PAGES.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(fn())
-    urls = "".join(f"<url><loc>{SITE}{'' if n == 'index.html' else n}</loc></url>" for n in PAGES if n != "404.html")
+    # the apps a rep sends, to try (App Review 4.7.4 wants a link to each): the same files Rosty sends, with the sample content in them
+    sent = os.path.join(os.environ.get("ROSTY_MAC_REPO", os.path.expanduser("~/Developer/Rostyslav")), "sent-apps")
+    if os.path.isdir(sent):
+        for a in sorted(os.listdir(sent)):
+            if os.path.isfile(os.path.join(sent, a, "index.html")):
+                shutil.rmtree(os.path.join(ROOT, "apps", a), ignore_errors=True)
+                shutil.copytree(os.path.join(sent, a), os.path.join(ROOT, "apps", a), ignore=shutil.ignore_patterns(".*"))
+    urls = "".join(f"<url><loc>{SITE}{'' if n == 'index.html' else n}</loc></url>" for n in PAGES if n not in ("404.html", "account.html"))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:

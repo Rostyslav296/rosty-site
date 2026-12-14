@@ -224,3 +224,36 @@ section.block.lav { background: var(--lav); }
 .sent p { margin: 0; }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; padding: 22px; } }
 pre.line { background: #1C1230; color: #FFE7D3; border-radius: 12px; padding: 14px 16px; font: 14px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0; }
+
+/* start.html and account.html (assets/account.js) */
+.hero.slim .wrap { padding-top: 28px; padding-bottom: 24px; }
+.hero.slim h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 8px; }
+.hero.slim .lead { font-size: 17px; margin: 0; }
+.hero.slim .kicker { margin-bottom: 10px; }
+.block.near { padding-top: 28px; }
+.account { max-width: 660px; display: grid; gap: 18px; }
+.account .card { padding: 28px; }
+.account .card h2 { font-size: 22px; margin: 0 0 6px; }
+.account .card h3 { margin: 22px 0 6px; }
+.account .card p + p, .account .card p + .btn, .account .card p + .choose { margin-top: 14px; }
+.account .form input { max-width: none; }
+.account .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; }
+.account .big { font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+.account .btn { border: 0; cursor: pointer; font-family: inherit; }
+.account .btn.line { border: 2px solid var(--line); }
+.account .btn.plain { background: none; color: #B3261E; padding: 10px 4px; }
+.account .btn[disabled] { opacity: .6; cursor: default; }
+.account .send { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.account .note { color: #B3261E; font-weight: 700; margin: 0; }
+.account .note:empty { display: none; }
+.account ol { margin: 8px 0 18px; padding-left: 1.3em; color: #3D3555; }
+.account li + li { margin-top: 6px; }
+.account .open { border: 3px solid #2AA876; }
+.devices { list-style: none; margin: 8px 0 0; padding: 0; }
+.devices li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); margin: 0; }
+.devices li:first-child { border-top: 0; }
+.devices small { display: block; color: var(--soft); font-size: 14px; }
+.choose { display: grid; gap: 10px; }
+.choose > div { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.choose span { color: var(--grey); margin-right: auto; }
+@media (max-width: 480px) { .choose > div { flex-wrap: wrap; } .account .card { padding: 22px; } }

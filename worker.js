@@ -1,7 +1,7 @@
 // rostyai.com on Cloudflare: the files build.py wrote, www sent to the plain address, and a few headers GitHub Pages couldn't set.
 const HEADERS = {
   "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://qr.rostyai.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://qr.rostyai.com; "
-    + "frame-src https://qr.rostyai.com; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'",
+    + "frame-src https://qr.rostyai.com; connect-src 'self' https://api.web3forms.com https://api.rostyai.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'",
   "Permissions-Policy": 'microphone=(self "https://qr.rostyai.com"), camera=(), geolocation=()',
   "Referrer-Policy": "strict-origin-when-cross-origin", "X-Content-Type-Options": "nosniff", "Strict-Transport-Security": "max-age=31536000",
 };

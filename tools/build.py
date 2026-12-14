@@ -27,8 +27,8 @@ CONTACT_TICKS = ([f"Email: {MAIL}"] if EMAIL else []) + [f'Call or text: <a href
                                                          f'Web: <a href="https://rostyai.com/">rostyai.com</a>']
 HELP_LINE = f'Text or call your Rosty rep, or us at <a href="tel:{TEL}">{PHONE}</a>' + (f"; email {MAIL}." if EMAIL else ".")
 ASK_LINE = (f"Email {MAIL}, call or text " if EMAIL else "Call or text ") + f'<a href="tel:{TEL}">{PHONE}</a>'
-UPDATED = "December 13, 2026"
-PRIVACY_UPDATED = "December 13, 2026"     # the contact form; voice, Groq and Cloudflare
+UPDATED = "December 14, 2026"
+PRIVACY_UPDATED = "December 14, 2026"     # maps, the daily visitor count, what stays of an account Apple bills
 # The contact form's Web3Forms key ("Rosty website" in his dashboard). Web3Forms keys are public by design: they only
 # let a page send to the one inbox the form is linked to.
 WEB3FORMS_KEY = "44b02e0c-444c-4eee-ad5f-980b98cdd034"
@@ -677,15 +677,18 @@ def privacy():
 <p>Some shops let Rosty fill in their own order page. Then a browser on our service opens that page and types the order, with the name and phone number the customer gave, while the customer watches. That shop receives the order as if the customer had typed it. The browser is closed afterwards and keeps nothing.</p>
 
 <h2>Your Rosty account</h2>
-<p>If you sign in to Rosty, our service keeps your email address, your business’s name, your plan (which one, until when, and whether Apple, a card, a trial key or your rep pays for it) and the list of devices that are signed in: what kind each is and when it was last seen. We use your address to send you the six numbers you sign in with and, if you’re on a free trial, a note before it ends. We don’t send advertising to it. There is no password.</p>
+<p>If you sign in to Rosty, our service keeps your email address, your business’s name, your plan (which one, until when, and whether Apple, a card, a trial key or your rep pays for it) and the list of devices that are signed in: what kind each is and when it was last seen. We use your address to send you the six numbers you sign in with and, if you’re on a free trial, a note before it ends. We don’t send advertising to it. There is no password. If you sign a device out, we keep its random number so it stays out, until it signs in again or you delete the account. We also count how many sign-in emails one internet connection asks for, under a scrambled number that we delete the next day.</p>
 <p>On our website, your browser keeps you signed in only until you close the tab. It also keeps one random number, so this browser shows as one device in your list and not a new one each time.</p>
-<p>You can delete the account yourself, in Rosty (Account) or on <a href="account.html">your account page</a>. That deletes all of the above from our service and signs every device out. Your records stay on your own devices.</p>
+<p>You can delete the account yourself, in Rosty (Account) or on <a href="account.html">your account page</a>. That deletes all of the above from our service and signs every device out. If Apple bills your plan, we keep a scrambled number for that subscription, its plan and last day, and how much AI it used this month, until the paid month and the calendar month are over. It has no name, address or device. Your records stay on your own devices.</p>
 
 <h2>Your devices and apps from your rep</h2>
 <p>When your Rosty is connected to our service, each device tells it a random number made for that device, what kind of device it is and its system version, the version of Rosty and of your setup, and when it last checked in. If your rep sent you a small app, such as Staff training, it also says that the device has it and the day it was last opened. It never says what you wrote in it: that stays on your devices. Delete an app in Rosty and it goes from your devices and our server, with everything in it; we keep only its id, the day, and whether you or your rep deleted it, so it can’t come back.</p>
 
+<h2>Maps</h2>
+<p>Sales Map in Rosty shows your leads on a map from <b>Google Maps</b> or <b>Apple Maps</b>; you choose which in its settings. The addresses you put on it, and the shops you tap, go from your device straight to that company to be found. We only count how many maps and look-ups your business uses in a month. Google handles what it gets under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
+
 <h2>Live QR codes</h2>
-<p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it.</p>
+<p>When someone scans a live code, our server sends them to the page you chose and counts the scan by code, day and hour. We don’t identify the person scanning. Like any website, our servers see an internet address while handling the request; we don’t keep it. So that one visitor can’t use up a shop’s assistant or fill its counter, we count by a scrambled form of that address, which is deleted when the day is over.</p>
 
 <h2>Payments</h2>
 <p>Rosty subscriptions are bought and managed through the App Store or the Microsoft Store, or by card on our website, where the payment page belongs to <b>Stripe</b>. They handle your payment details; we never see your card number. A free trial key needs no card. If you pay us directly for a QR setup, the payment is handled by our payment provider, not stored by us.</p>
@@ -734,6 +737,9 @@ def terms():
 
 <h2>AI answers</h2>
 <p>The assistants on Live QR codes and websites are AI, not people, and they say so. AI can make mistakes. Your assistant answers from the information you gave it, but check anything important, and tell your rep when an answer needs fixing.</p>
+
+<h2>Maps</h2>
+<p>Sales Map can show Google’s map. When it does, you are also using Google Maps, under the <a href="https://maps.google.com/help/terms_maps/">Google Maps/Google Earth Additional Terms of Service</a> and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. Each plan includes a fair monthly share of it; after that the same screen shows Apple’s map.</p>
 
 <h2>Your content</h2>
 <p>What you put into Rosty stays yours. You let us process it only to provide the service to you.</p>

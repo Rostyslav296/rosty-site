@@ -136,7 +136,7 @@
   function ask() {
     show(el("div", { className: "card" }, [el("h2", { textContent: "Delete this account?" }),
       el("p", { textContent: "Your email address, plan, list of devices and your rep’s setup are deleted from our service, and every device is signed out. Your files stay on your own devices. This can’t be undone." + (a.by === "apple" ? " Apple goes on billing the subscription until you cancel it in your Apple Account." : "") }),
-      el("p", { className: "send" }, [button("Delete the account", "primary", function () { return call("DELETE", "/account").then(function () { forget(); show(el("div", { className: "card" }, [el("h2", { textContent: "Deleted." }), el("p", { textContent: "Nothing of your account is left on our service." })])); }); }), button("Keep it", "line", function () { account(); })]),
+      el("p", { className: "send" }, [button("Delete the account", "primary", function () { return call("DELETE", "/account").then(function () { forget(); show(el("div", { className: "card" }, [el("h2", { textContent: "Deleted." }), el("p", { textContent: a.apple ? "Until the paid month and the calendar month are over, we keep a scrambled number for your Apple subscription, its plan and last day, and how much AI it used. Nothing else of your account is left on our service." : "Nothing of your account is left on our service." })])); }); }), button("Keep it", "line", function () { account(); })]),
       el("p", { className: "note", role: "alert" })]));
   }
 

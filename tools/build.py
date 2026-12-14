@@ -8,10 +8,12 @@ this site but the business contact details he gave on 2026-12-12 (CONTACT below)
     python3 tools/build.py
 """
 import html
+import json
 import os
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://rostyai.com/"            # Rosty's domain since 2026-12-12 (Cloudflare; CNAME is GitHub Pages', kept for a quick way back)
 DOMAIN = "rostyai.com"
 # The business contact details he gave for the site (2026-12-12). The email comes from his environment when he
@@ -442,24 +444,56 @@ def plans():
                   "Free to download; subscribe in the app. Live QR codes from $99 once.", body)
 
 
+FILMS = "https://demos.rostyai.com/"
+FILM_PARTS = [("Getting started", "A whole shop, set up", "From nothing to working: the page customers scan, a job that does itself, and a job in steps."),
+              ("Live QR", "Codes your customers scan", "They ask, they order, they leave a review. You change it from your phone."),
+              ("Every day", "Every day at the counter", "The small things that eat an hour, done in a minute."),
+              ("Buttons", "Put it on a button", "One for the counter, one for the phone your customer is holding. No typing at the register."),
+              ("Routines", "Jobs that do themselves", "Pick one that is ready-made, or write your own in plain words."),
+              ("Loops", "Jobs in steps", "Each step uses the one before it."), ("Bots", "Helpers with a name", "One for catering, one for hiring, one for the counter."),
+              ("Your website", "On your website", ""), ("Email", "Email", ""), ("Forms", "Forms", ""), ("Sales", "Finding customers", ""),
+              ("Your Mac", "Your office computer", ""), ("Your iPhone", "Phone and computer together", ""), ("Security", "Kept safe", "")]
+FILM_JS = """<dialog class="cinema" id="cinema" aria-label="Film"><button type="button" aria-label="Close">×</button><video controls playsinline crossorigin="anonymous"></video><p></p></dialog>
+<script>(function(){var d=document.getElementById('cinema'),v=d.querySelector('video'),t=d.querySelector('p');
+function shut(){v.pause();v.removeAttribute('src');v.innerHTML='';v.load();if(d.open)d.close()}
+document.querySelectorAll('a.film').forEach(function(a){a.addEventListener('click',function(e){if(!d.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+v.poster=a.querySelector('img').src;v.innerHTML='<track kind="captions" srclang="en" label="English" src="'+a.href.replace('.mp4','.vtt')+'">';v.src=a.href;t.textContent=a.dataset.title;d.showModal();v.play().catch(function(){})})});
+d.querySelector('button').addEventListener('click',shut);d.addEventListener('click',function(e){if(e.target===d)shut()});d.addEventListener('cancel',shut);v.addEventListener('ended',function(){})})()</script>"""
+
+
+def films():
+    """The finished films, as reel.py publish listed them (tools/demos.json): none, and the page says what is coming."""
+    try:
+        with open(os.path.join(HERE, "demos.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return []
+
+
 def demos():
-    planned = [("loops", "Set up a routine"), ("loops", "Build a loop"), ("bots", "Make a bot"), ("qr", "Create and change a Live QR code"),
-               ("leads", "Plan a sales trip"), ("leads", "Work a lead list"), ("email", "Send an email campaign"), ("forms", "Fill in a form"),
-               ("remote", "Pair your iPhone"), ("shield", "Lock Rosty with a passcode")]
-    cards = "".join(f'<div class="card row">{icon(ic)}<div><h3>{t}</h3><p>Video and written how-to, coming soon.</p></div></div>' for ic, t in planned)
+    all_ = films()
+    if not all_:
+        mid = """<section class="block"><div class="wrap"><div class="head"><h2>Coming soon</h2><p>We’re recording these now. Your rep will show you Rosty at your counter.</p></div></div></section>"""
+    else:
+        known, mid = [c for c, _, _ in FILM_PARTS], ""
+        for n, (cat, title, sub) in enumerate(FILM_PARTS + [(c, c, "") for c in sorted({f["category"] for f in all_}) if c not in known]):
+            mine = [f for f in all_ if f["category"] == cat]
+            if not mine:
+                continue
+            cards = "".join(f'<a class="film" href="{FILMS}{f["id"]}.mp4" data-title="{e(f["title"])}"><span class="still"><img src="{FILMS}{f["id"]}.jpg" alt="" width="1280" height="720" loading="lazy">'
+                            f'<i aria-hidden="true"></i><b>{round(f["seconds"])} s</b></span><h3>{e(f["title"])}</h3><p>{e(f["summary"])}</p></a>' for f in mine)
+            mid += f'<section class="block films{" tint" if n % 2 else ""}"><div class="wrap"><div class="head"><h2>{title}</h2>{f"<p>{sub}</p>" if sub else ""}</div><div class="grid g3">{cards}</div></div></section>\n'
+        mid += FILM_JS
     body = f"""
 <section class="hero light"><div class="wrap" style="grid-template-columns:1fr">
 <div class="center"><span class="kicker">Demos</span><h1>See Rosty at work</h1>
-<p class="lead">Short videos and written how-tos for the things owners do every day. They also live in the Demos app inside Rosty.</p></div>
+<p class="lead">Short films of the real app with a made-up shop. Rosty answers for real; a long wait is only shown faster. They’re in the Demos app inside Rosty too.</p></div>
 </div></section>
-<section class="block"><div class="wrap">
-<div class="head"><h2>Coming soon</h2><p>We’re recording these now. Want to see Rosty sooner? Your rep will show you a live demo at your counter.</p></div>
-<div class="grid g2">{cards}</div>
-<p class="center" style="margin-top:30px"><a class="btn violet" href="contact.html">Ask for a live demo</a></p>
-</div></section>
+{mid}
+<section class="block"><div class="wrap center"><h2>Want to see it at your counter?</h2><p class="lead">Bring your own menu, stock list or worst form.</p>
+<p style="margin-top:22px"><a class="btn violet" href="contact.html">Ask for a live demo</a></p></div></section>
 """
-    return layout("demos.html", "Demos", "Videos and how-tos for Rosty: routines, loops, bots, Live QR codes, sales trips, lead lists, "
-                  "email campaigns, forms and pairing your phone.", body)
+    return layout("demos.html", "Demos", "Short films of Rosty at work: a shop set up from nothing, routines, loops, bots, Live QR codes, reviews, job posts, schedules and email.", body)
 
 
 # The same steps as in the app (Live QR ▸ Website chat, LiveQRSite.builders in LiveQRWebsite.swift; tests/test_liveqr.py compares them).

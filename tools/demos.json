@@ -1,0 +1,412 @@
+[
+ {
+  "id": "callback",
+  "title": "Remember to call somebody back",
+  "app": "agenda",
+  "category": "Every day",
+  "summary": "One line, a day and an alarm, while your hands are full.",
+  "seconds": 25.5,
+  "bytes": 1387846,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "routine",
+  "title": "The order list, every week",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "Rosty reads your stock sheet and writes what to order, by supplier.",
+  "seconds": 22.4,
+  "bytes": 1310994,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "loop",
+  "title": "The weekly special, done in three steps",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "Picks the special, writes the post, writes the sign. One tap.",
+  "seconds": 23.0,
+  "bytes": 2287358,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "month-end",
+  "title": "The end of the month, on one page",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "Adds up the bills, finds what is still open, writes the page for your accountant.",
+  "seconds": 29.0,
+  "bytes": 3451892,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "follow-up",
+  "title": "Nobody waits twice",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "Finds who is waiting for an answer, writes each message and makes the call list.",
+  "seconds": 27.3,
+  "bytes": 3258128,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "button",
+  "title": "Put a job on a button",
+  "app": "loops",
+  "category": "Buttons",
+  "summary": "Any job Rosty does can sit on one button.",
+  "seconds": 26.3,
+  "bytes": 2032262,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "opening",
+  "title": "A board for opening the shop",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "The opening list, who works today and what needs you, on one page of buttons.",
+  "seconds": 23.9,
+  "bytes": 2223048,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "bot",
+  "title": "A helper for catering",
+  "app": "bot",
+  "category": "Bots",
+  "summary": "Pick a ready-made helper, change its words, and give it the next request.",
+  "seconds": 31.7,
+  "bytes": 1932600,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "review",
+  "title": "Answer a bad review",
+  "app": "chat",
+  "category": "Every day",
+  "summary": "A polite reply in two sentences, for you to paste.",
+  "seconds": 17.0,
+  "bytes": 1059906,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "job-post",
+  "title": "Write a job post",
+  "app": "chat",
+  "category": "Every day",
+  "summary": "The real hours and the real pay, in plain words.",
+  "seconds": 14.5,
+  "bytes": 915520,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "schedule",
+  "title": "Next week’s schedule",
+  "app": "chat",
+  "category": "Every day",
+  "summary": "Say who works when, and get a sheet. It tells you the day nobody covers.",
+  "seconds": 20.9,
+  "bytes": 1300967,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "spanish",
+  "title": "Say it in Spanish",
+  "app": "chat",
+  "category": "Every day",
+  "summary": "One sentence, the way you’d say it at the counter.",
+  "seconds": 13.3,
+  "bytes": 801519,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "pizza",
+  "title": "A pizza shop, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, this week’s catering, and the weekly special.",
+  "seconds": 58.0,
+  "bytes": 6063929,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "coffee",
+  "title": "A coffee shop, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, the order list, and the weekly special.",
+  "seconds": 57.2,
+  "bytes": 5947344,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "tires",
+  "title": "A tire shop, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, the cars to finish today, and everybody waiting for a call.",
+  "seconds": 60.3,
+  "bytes": 6413367,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "salon",
+  "title": "A salon, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, tomorrow’s appointments, and the weekly special.",
+  "seconds": 58.6,
+  "bytes": 5939770,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "boutique",
+  "title": "A boutique, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, what isn’t selling, and the weekly special.",
+  "seconds": 60.3,
+  "bytes": 6005556,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "gym",
+  "title": "A gym, start to finish",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "The page people scan, the members to call, and everybody waiting for an answer.",
+  "seconds": 60.4,
+  "bytes": 6397047,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "shifts",
+  "title": "Next week’s shifts, every Sunday",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "Who works when, and the day nobody covers.",
+  "seconds": 17.7,
+  "bytes": 1168996,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "review-replies",
+  "title": "A reply to every review",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "Every evening, a reply to each new review, for you to paste.",
+  "seconds": 17.7,
+  "bytes": 1309030,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "yearly",
+  "title": "Yearly checks, before they’re late",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "Oven, hood, fire extinguishers: who to call, in time.",
+  "seconds": 18.3,
+  "bytes": 1668669,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "own-words",
+  "title": "Write a routine in your own words",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "Say what you want to know and when. That is the whole setup.",
+  "seconds": 39.4,
+  "bytes": 1889778,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "pause",
+  "title": "Pause one, move one, run one",
+  "app": "loops",
+  "category": "Routines",
+  "summary": "A routine is on or off like a light, and its day is yours to change.",
+  "seconds": 29.2,
+  "bytes": 2186632,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "own-loop",
+  "title": "Build a loop from your own jobs",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "Two jobs in a row, and the second one uses what the first one found.",
+  "seconds": 26.8,
+  "bytes": 1235144,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "hire",
+  "title": "Hire somebody, in three steps",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "The job post, the questions to ask, and a kind no.",
+  "seconds": 26.8,
+  "bytes": 2812017,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "better",
+  "title": "Write it, then make it better",
+  "app": "loops",
+  "category": "Loops",
+  "summary": "A first draft, then two rounds of fixing it.",
+  "seconds": 22.8,
+  "bytes": 1321375,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "ask-button",
+  "title": "Make your own button",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "Anything you ask for twice can be a button.",
+  "seconds": 36.4,
+  "bytes": 2182301,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "special-tile",
+  "title": "Today’s special, on every customer’s phone",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "Change one button, and everyone who scans sees it.",
+  "seconds": 26.9,
+  "bytes": 2161745,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "supplier",
+  "title": "The number you always look for",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "A supplier’s phone number on a button. One tap dials it.",
+  "seconds": 25.6,
+  "bytes": 1913402,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "number-tile",
+  "title": "A number that stays up to date",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "A cell of your sheet, right on the button.",
+  "seconds": 37.3,
+  "bytes": 2670097,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "allergy",
+  "title": "The allergy sheet, one tap away",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "What is in what, for whoever is at the counter.",
+  "seconds": 32.4,
+  "bytes": 2332732,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "hiring-tile",
+  "title": "We’re hiring, on the page they scan",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "People ask for the job right there, and you get their name and number.",
+  "seconds": 28.8,
+  "bytes": 2529358,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "page-behind",
+  "title": "A page behind a button",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "Keep the first page short, and put the rest behind it.",
+  "seconds": 32.0,
+  "bytes": 1887385,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "colors",
+  "title": "In your own colors",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "One tap changes the whole page. Pick a look, or use your own colors.",
+  "seconds": 20.6,
+  "bytes": 1458011,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "sold-out",
+  "title": "Out of wings? Tap it.",
+  "app": "liveqr",
+  "category": "Live QR",
+  "summary": "Mark it sold out on your phone, and every table’s code says so. No reprint.",
+  "seconds": 16.3,
+  "bytes": 866209,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "flyer",
+  "title": "A flyer in one sentence",
+  "app": "chat",
+  "category": "Every day",
+  "summary": "Say the deal. Print it, send it or post it.",
+  "seconds": 23.2,
+  "bytes": 1589791,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "wifi-code",
+  "title": "Your guest Wi-Fi, on a code",
+  "app": "liveqr",
+  "category": "Live QR",
+  "summary": "They point the phone and they are online. Nobody spells the password.",
+  "seconds": 30.4,
+  "bytes": 2569465,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "closing",
+  "title": "A board for closing, too",
+  "app": "chat",
+  "category": "Buttons",
+  "summary": "The closing list, what is low, and who works tomorrow.",
+  "seconds": 23.5,
+  "bytes": 2075133,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "bot-hiring",
+  "title": "A helper for hiring",
+  "app": "bot",
+  "category": "Bots",
+  "summary": "It answers people who want the job, the way you would.",
+  "seconds": 29.3,
+  "bytes": 1394808,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "bot-tires",
+  "title": "A helper for the tire counter",
+  "app": "bot",
+  "category": "Bots",
+  "summary": "Clear answers about sizes, waits and prices, without guessing.",
+  "seconds": 28.1,
+  "bytes": 1284947,
+  "made": "2026-12-14"
+ },
+ {
+  "id": "email-answer",
+  "title": "Answer an email without typing it",
+  "app": "email",
+  "category": "Email",
+  "summary": "Rosty reads it and writes the answer. You read it and send it.",
+  "seconds": 25.4,
+  "bytes": 1301009,
+  "made": "2026-12-14"
+ }
+]

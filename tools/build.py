@@ -28,7 +28,8 @@ CONTACT_TICKS = ([f"Email: {MAIL}"] if EMAIL else []) + [f'Call or text: <a href
 HELP_LINE = f'Text or call your Rosty rep, or us at <a href="tel:{TEL}">{PHONE}</a>' + (f"; email {MAIL}." if EMAIL else ".")
 ASK_LINE = (f"Email {MAIL}, call or text " if EMAIL else "Call or text ") + f'<a href="tel:{TEL}">{PHONE}</a>'
 UPDATED = "December 14, 2026"
-PRIVACY_UPDATED = "December 14, 2026"     # maps, the daily visitor count, what stays of an account Apple bills
+PRIVACY_UPDATED = "December 14, 2026"
+FREE_PRIVACY_UPDATED = "December 15, 2026"   # Rosty Free's own policy (free/privacy.html)     # maps, the daily visitor count, what stays of an account Apple bills
 # The contact form's Web3Forms key ("Rosty website" in his dashboard). Web3Forms keys are public by design: they only
 # let a page send to the one inbox the form is linked to.
 WEB3FORMS_KEY = "44b02e0c-444c-4eee-ad5f-980b98cdd034"
@@ -678,6 +679,7 @@ def privacy():
 <section class="block"><div class="wrap prose">
 <h1>Privacy policy</h1><p class="stamp">Last updated {PRIVACY_UPDATED}</p>
 <p>This policy explains what Rosty (“we”, “us”) collects when you use the Rosty apps for Mac, iPhone and Windows, the Live QR codes that come with Rosty plans, and this website, and what we do with it. In short: your business records stay on your devices, we use what we receive only to run the service, and we never sell it.</p>
+<p>Using <b>Rosty Free</b>, our free app for everyone? It has <a href="free/privacy.html">its own policy</a>: it sends us nothing.</p>
 
 <h2>Your records stay on your devices</h2>
 <p>What you keep in Rosty (your agenda, notes, files, sheets, money records, leads, sales and settings) is stored on your own devices. When you pair your devices, Rosty keeps them in step with each other; that connection is encrypted from one device to the other, and when it passes through our relay, the relay carries it without being able to read it.</p>
@@ -735,6 +737,53 @@ def privacy():
 """
     return layout("privacy.html", "Privacy policy", "How Rosty handles your information: records on your devices, AI requests passed through, "
                   "Live QR scan counts, and no selling of data.", body)
+
+
+def free_privacy():
+    """Rosty Free's own policy (the App Store listing links it): the free app for everyone, which sends Rosty LLC nothing."""
+    body = f"""
+<section class="block"><div class="wrap prose">
+<h1>Rosty Free privacy policy</h1><p class="stamp">Last updated {FREE_PRIVACY_UPDATED}</p>
+<p>This policy is for <b>Rosty Free</b>, the free assistant for Mac and iPhone from Rosty (“we”, “us”). In short: we collect nothing from Rosty Free. It has no account, nothing to buy, no ads and no tracking, and what you keep in it stays on your devices. (Our business app, Rosty AI, has <a href="privacy.html">its own policy</a>.)</p>
+
+<h2>Nothing comes to us</h2>
+<p>Rosty Free has no Rosty account and no server of ours that your information passes through. We don’t receive your chats, lists, notes, files, sheets, money records, settings or AI keys. There is no analytics, advertising or tracking code in the app.</p>
+
+<h2>What stays on your devices</h2>
+<p>Your agenda, notes, memory, files, sheets, money records, bots, routines and settings are kept in Rosty Free’s own folder on each device. AI keys you add are sealed with your device’s keychain. When you pair your own devices, they keep each other up to date directly. Delete the app (on a Mac, also its folder, Library ▸ RostyFree) and it’s all gone.</p>
+
+<h2>The AI you choose</h2>
+<ul>
+<li><b>A model you download</b> runs on your device, and what you ask stays on it. The model file comes from Hugging Face, which sees the download like any website visit.</li>
+<li><b>A key of your own</b> from an AI company (such as Google, Groq or OpenRouter): what you ask, and the parts of your notes, files, email or pictures the job needs, go from your device straight to that company, under your account with it and its own terms and privacy policy. Rosty Free asks you first, and you can take that back in Settings ▸ AI in use.</li>
+</ul>
+<p>AI makes mistakes. Check what matters before you act on it.</p>
+
+<h2>Services you use through it</h2>
+<p>When you ask, Rosty Free works with services under your own accounts, straight from your device: your email and calendar, a web search, a page or form you ask it to open, the weather for a place you name, and in Money, a file from your bank or a read-only connection you set up with your own key (such as Plaid, Stripe or Square). Each of them sees what it needs for that request and handles it under its own privacy policy. Money never moves money. Form Filler never types a password or card number, and the last Send button waits for you.</p>
+
+<h2>Your devices together</h2>
+<p>Remote Mac and Platform Connect link your own devices, encrypted from one to the other. On the same Wi-Fi they connect directly. From anywhere else they go through a relay you set up on your own Cloudflare account, which carries the connection without being able to read it. We run no relay for Rosty Free.</p>
+
+<h2>Permissions</h2>
+<p>Rosty Free asks before it uses your microphone, camera, photos, calendar, contacts or screen, and only for the thing you are doing: voice mode, a scan, a picture you share, your agenda, Remote Mac or Computer Use. What it hears or sees is used on your device, or by the AI company you chose when the job needs AI.</p>
+
+<h2>How-to films</h2>
+<p>Demos plays its films from demos.rostyai.com, our film server on Cloudflare. Like any website it sees an internet address while it sends a film; we keep no record of who watches.</p>
+
+<h2>Apple and the App Store</h2>
+<p>Apple handles downloads and updates. If you chose to share analytics with app developers in your device’s settings, Apple may send us crash reports and usage numbers that don’t identify you.</p>
+
+<h2>Children</h2>
+<p>Rosty Free is meant for people 18 and older.</p>
+
+<h2>Changes and contact</h2>
+<p>If we change this policy, we’ll update the date above. Questions? {ASK_LINE}.</p>
+</div></section>
+"""
+    # below the root: a base keeps its relative links working, as on the 404 page
+    return layout("free/privacy.html", "Rosty Free privacy policy", "Rosty Free collects nothing: no account, no ads, no tracking. "
+                  "Your data stays on your devices, and AI is yours to choose.", body).replace("<head>\n", "<head>\n<base href=\"/\">\n", 1)
 
 
 def terms():
@@ -827,11 +876,12 @@ def not_found():
 PAGES = {"index.html": home, "live-qr.html": live_qr, "assistants.html": assistants, "automation.html": automation,
          "plans.html": plans, "demos.html": demos, "about.html": about, "chat.html": chat, "website-chat.html": website_chat, "contact.html": contact, "support.html": support, "apps.html": apps,
          "start.html": start, "account.html": account,
-         "privacy.html": privacy, "terms.html": terms, "404.html": not_found}
+         "privacy.html": privacy, "free/privacy.html": free_privacy, "terms.html": terms, "404.html": not_found}
 
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
+        os.makedirs(os.path.dirname(os.path.join(ROOT, name)), exist_ok=True)
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(fn())
     # the apps a rep sends, to try (App Review 4.7.4 wants a link to each): the same files Rosty sends, with the sample content in them

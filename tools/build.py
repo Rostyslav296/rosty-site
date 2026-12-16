@@ -289,13 +289,27 @@ def live_qr():
             ("calendar", "Bookings", "Straight to your booking page, open around the clock."), ("bag", "Order online", "Takeout and pickup orders from the table or the window, ringing at your counter."),
             ("forms", "Specials &amp; coupons", "This week’s deal today, next week’s tomorrow, same code."), ("email", "Contact card", "Save your business to their phone’s contacts in one tap.")]
     jl = "".join(card(ic, t, d, row=True) for ic, t, d in jobs)
-    tries = "".join(card(ic, t, d, (f"{QR}/demo-{k}", "Open it")) for ic, t, d, k in (
-        ("cup", "Pizza shop", "Ask what’s gluten free, or order a large pie.", "pizza"),
-        ("wrench", "Tire shop", "Pick a car and see what fits, with prices.", "tires"),
-        ("cup", "Coffee shop", "Join the Wi-Fi, see the menu, ask about oat milk.", "coffee"),
-        ("scissors", "Salon", "Prices, the difference between two colors, and a time that suits you.", "salon"),
-        ("bag", "Boutique", "Ask for a size and see if it’s in stock.", "boutique"),
-        ("dumbbell", "Gym", "The class schedule and a free first visit.", "gym")))
+    # the 16 templates' sample pages (liveqr-server/templates, made-up businesses; 2026-12-16). The old demo-pizza … demo-gym links still work.
+    def sample(k, mark, kind, name, text):
+        return (f'<div class="card"><img class="ico" src="{QR}/_/mark/{mark}.svg" alt="" width="56" height="56" style="border-radius:14px">'
+                f'<h3>{kind}</h3><p><b>{name}</b>. {text}</p><a class="more" href="{QR}/demo-{k}">Open it →</a></div>')
+    tries = "".join(sample(*x) for x in (
+        ("restaurant", "copperlark", "Restaurant", "Copperlark Pizza", "The menu with photos, this week’s specials, a table for later, and an assistant that knows what’s gluten free."),
+        ("cafe", "pennywhist", "Café &amp; sweets", "Pennywhist Creamery", "Order ahead, and today’s flavors you can filter by what you like."),
+        ("gifts", "cobbleward", "Gift &amp; specialty", "Cobbleward Gifts &amp; Games", "Shop by kind and maker, where each piece was made, and manuals and cheat codes for the games."),
+        ("attractions", "fernhollow", "Attractions", "Fernhollow Caverns", "Tickets and tour times, prices, what to bring, and groups and parties."),
+        ("beauty", "velvetmoss", "Beauty", "Velvetmoss Studio", "Book a time, services and prices, and a walk-in check-in."),
+        ("lodging", "wrenfold", "Lodging", "Wrenfold Inn", "Wi-Fi in one tap, ask the front desk, and things to do nearby."),
+        ("bar", "oxbarrow", "Bars &amp; breweries", "Oxbarrow Brewing", "What’s on tap by style and ABV, the food menu, and this week’s events."),
+        ("home", "thimblerock", "Home &amp; hardware", "Thimblerock Hardware", "Find it in the store by aisle, this week’s deals, and a delivery quote."),
+        ("auto", "ridgeknot", "Auto &amp; tires", "Ridgeknot Tire", "Pick your car and see the tires that fit, with prices."),
+        ("clothing", "gildmoor", "Clothing &amp; jewelry", "Gildmoor Jewelry &amp; Goods", "New arrivals by size and color, each piece’s story, and a fitting."),
+        ("grocery", "puddlefoot", "Grocery &amp; market", "Puddlefoot Market", "This week’s deals, which aisle, and whether it’s in stock."),
+        ("pro", "lanternstone", "Professional", "Lanternstone Tax &amp; Bookkeeping", "Book a consultation, the services, and a call back."),
+        ("trades", "brightwick", "Home services", "Brightwick Home Services", "A free quote, call now, the service area and past work."),
+        ("health", "willowvane", "Health", "Willowvane Family Medicine", "Check in at the desk, patient forms and insurance. No assistant, and no medical details asked."),
+        ("storage", "boxfern", "Storage &amp; laundry", "Boxfern Storage &amp; Laundry", "Unit sizes and prices, rent online, and report a problem."),
+        ("fitness", "ironwren", "Fitness", "Ironwren Fitness", "Today’s classes, workout guides, and a free day pass.")))
     body = f"""
 <section class="hero light"><div class="wrap">
 <div><span class="kicker">Live QR AI Pro · in every Rosty plan</span><h1>Smart codes with a brain</h1>
@@ -315,8 +329,8 @@ def live_qr():
 </div></div></div></section>
 
 <section class="block"><div class="wrap">
-<div class="head"><h2>Try one now</h2><p>Sample shops, all made up, all working. Open one on your phone the way your customers would.</p></div>
-<div class="grid g3">{tries}</div></div></section>
+<div class="head"><h2>Try one now</h2><p>A sample page for each kind of business, all made up, all working. Open one on your phone the way your customers would.</p></div>
+<div class="grid g4">{tries}</div></div></section>
 
 <section class="block"><div class="wrap">
 <div class="head"><h2>It also does this</h2></div>

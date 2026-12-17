@@ -574,5 +574,65 @@
   "made": "2026-12-17",
   "device": "iphone",
   "topic": "wifi-code"
+ },
+ {
+  "id": "first-ask",
+  "title": "Ask Rosty your first question",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "Type what you need in plain words. Rosty writes it, and changes it when you say so.",
+  "seconds": 32.8,
+  "bytes": 1542223,
+  "made": "2026-12-17",
+  "device": "iphone",
+  "topic": "first-ask"
+ },
+ {
+  "id": "memory",
+  "title": "Teach Rosty what to remember",
+  "app": "chat",
+  "category": "Getting started",
+  "summary": "Tell Rosty a thing once. It keeps it in Memory for every chat after.",
+  "seconds": 31.7,
+  "bytes": 1814788,
+  "made": "2026-12-17",
+  "device": "iphone",
+  "topic": "memory"
+ },
+ {
+  "id": "agenda-lists",
+  "title": "Your own bubbles and lists",
+  "app": "agenda",
+  "category": "Every day",
+  "summary": "Make a bubble for anything, like catering, and split it into lists.",
+  "seconds": 35.9,
+  "bytes": 1256517,
+  "made": "2026-12-17",
+  "device": "iphone",
+  "topic": "agenda-lists"
+ },
+ {
+  "id": "timer",
+  "title": "Time a task",
+  "app": "agenda",
+  "category": "Every day",
+  "summary": "Every task has its own timer: log how long it takes, across every stretch.",
+  "seconds": 35.5,
+  "bytes": 1826502,
+  "made": "2026-12-17",
+  "device": "iphone",
+  "topic": "timer"
+ },
+ {
+  "id": "liveqr",
+  "title": "A code in your own colours",
+  "app": "liveqr",
+  "category": "Live QR",
+  "summary": "Make a code for your menu in your colours. It checks that phones can read it, and you can change it any time.",
+  "seconds": 64.6,
+  "bytes": 5907755,
+  "made": "2026-12-17",
+  "device": "iphone",
+  "topic": "liveqr"
  }
 ]

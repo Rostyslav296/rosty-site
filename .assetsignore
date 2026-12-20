@@ -2,5 +2,6 @@
 !*.html
 !sitemap.xml
 !robots.txt
+!app-ads.txt
 !assets
 !assets/**
